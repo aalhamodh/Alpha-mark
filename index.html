@@ -126,28 +126,28 @@ nav .btn{min-height:40px;padding:0 18px}
 /* clients */
 .ch{font-size:clamp(28px,3.6vw,42px)}
 .clead{font:400 19px/1.8 var(--text);color:var(--graph);margin:14px 0 40px;max-width:52ch}
-.logos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid #e3dfd9;border-inline-start:1px solid #e3dfd9}
-.lg{position:relative;aspect-ratio:4/3;border-bottom:1px solid #e3dfd9;border-inline-end:1px solid #e3dfd9;padding:clamp(16px,2.4vw,32px);transition:background .3s}
+.logos{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border-top:1px solid #e3dfd9;border-inline-start:1px solid #e3dfd9}
+.lg{position:relative;aspect-ratio:4/3;border-bottom:1px solid #e3dfd9;border-inline-end:1px solid #e3dfd9;padding:clamp(14px,1.8vw,26px);transition:background .3s}
 .lg canvas{position:absolute;inset:0;width:100%;height:100%;transition:opacity .6s}
-.lg img{position:absolute;inset:clamp(16px,2.4vw,32px);width:calc(100% - 2*clamp(16px,2.4vw,32px));height:calc(100% - 2*clamp(16px,2.4vw,32px));object-fit:contain;filter:grayscale(1) contrast(1.1);opacity:0;transition:opacity .8s,filter .35s,transform .35s}
+.lg img{position:absolute;inset:clamp(14px,1.8vw,26px);width:calc(100% - 2*clamp(14px,1.8vw,26px));height:calc(100% - 2*clamp(14px,1.8vw,26px));object-fit:contain;filter:grayscale(1) contrast(1.1);opacity:0;transition:opacity .8s,filter .35s,transform .35s}
 .lg.done img{opacity:.72}.lg.done canvas{opacity:0}
 .lg:hover{background:#fff}.lg:hover img{filter:none;opacity:1;transform:scale(1.04)}
-.lg span{position:absolute;bottom:10px;inset-inline:12px;text-align:center;font-size:13px;color:var(--steel);opacity:0;transition:opacity .3s}
+.lg span{position:absolute;bottom:4px;inset-inline:6px;text-align:center;font-size:11px;line-height:1.3;color:var(--steel);opacity:0;transition:opacity .3s}
 .lg:hover span{opacity:1}
-@media(max-width:860px){.logos{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:520px){.logos{grid-template-columns:repeat(2,minmax(0,1fr))}.lg span{display:none}}
+@media(max-width:860px){.logos{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:520px){.logos{grid-template-columns:repeat(3,minmax(0,1fr))}.lg span{display:none}}
 /* works */
 .whead{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:end;justify-content:space-between;margin-bottom:10px}
 .draft{font-size:14px;color:var(--steel);margin:0 0 30px}
-.wgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-.wc{background:#1f1d27;border:1px solid rgba(142,138,147,.18);border-radius:22px;overflow:hidden;cursor:pointer;text-align:start;color:inherit;font:inherit;padding:0;transition:transform .35s,border-color .35s}
+.wgrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.wc{background:#1f1d27;border:1px solid rgba(142,138,147,.18);border-radius:16px;overflow:hidden;cursor:pointer;text-align:start;color:inherit;font:inherit;padding:0;transition:transform .35s,border-color .35s}
 .wc:hover{transform:translateY(-4px);border-color:var(--red)}
 .wc[hidden]{display:none}
-.wc canvas{display:block;width:100%;aspect-ratio:16/10;background:#24212c}
-.wc div{padding:18px 20px 22px}
+.wc canvas{display:block;width:100%;aspect-ratio:1/1;background:#24212c}
+.wc div{padding:12px 14px 16px}
 .wc small{color:var(--red);font-size:13px;font-weight:500}
-.wc h3{font:700 22px/1.3 var(--disp);margin:6px 0 4px}
-.wc p{margin:0;color:var(--steel);font-size:15px}
+.wc h3{font:700 17px/1.35 var(--disp);margin:0 0 2px}
+.wc p{margin:0;color:var(--steel);font-size:13px}
 .wdlg{position:fixed;inset:0;z-index:40;background:rgba(10,9,14,.72);display:grid;place-items:center;padding:16px}
 .wdlg[hidden]{display:none}
 .wbox{position:relative;background:var(--ivory);color:var(--ink);border-radius:26px;max-width:640px;width:100%;max-height:90vh;overflow:auto;padding:clamp(24px,4vw,40px)}
@@ -157,8 +157,8 @@ nav .btn{min-height:40px;padding:0 18px}
 .wbox dt{font-weight:500}.wbox dd{margin:2px 0 0;color:var(--graph)}
 .wx{position:absolute;top:14px;inset-inline-end:14px;width:44px;height:44px;border-radius:50%;border:1px solid #cfcac4;background:#fff;color:var(--ink);font-size:22px;line-height:1;cursor:pointer}
 #wf .goal{color:#e6e2e8}
-@media(max-width:900px){.wgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){.wgrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){.wgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:560px){.wgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* brief */
 .brief{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(24px,4vw,56px)}
 .brief h2{font-size:clamp(28px,3.6vw,42px);margin-bottom:14px}
@@ -261,8 +261,7 @@ footer .big i{font-style:normal;color:var(--red)}
 <section class="band" id="works">
   <div class="wrap">
     <div class="kicker reveal"><b>•</b> أعمالنا</div>
-    <div class="whead"><h2 class="ch reveal">أعمال تُقاس بأثرها.</h2>
-      <div class="goals" id="wf" role="group" aria-label="تصفية الأعمال"></div></div>
+    <div class="whead"><h2 class="ch reveal">أعمال تُقاس بأثرها.</h2></div>
     <p class="draft">بطاقات تجريبية: تُستبدل بالمشاريع الفعلية وصورها ونتائجها.</p>
     <div class="wgrid" id="wgrid"></div>
   </div>
@@ -290,7 +289,6 @@ footer .big i{font-style:normal;color:var(--red)}
 <section class="band ivory" id="brief" style="padding-top:0">
   <div class="wrap brief">
     <form id="form" novalidate>
-      <div class="ribbon" style="margin-bottom:56px"></div>
       <h2>ابدأ مشروعك.</h2>
       <p class="lead">اختر ما تحتاجه، واكتب هدفك في سطرين. نجهّز لك ملخص طلب جاهزاً للإرسال.</p>
       <label id="lblS">الخدمات المطلوبة</label>
@@ -536,22 +534,17 @@ logos.querySelectorAll('.lg').forEach(t=>lgIO.observe(t));
 
 /* works (placeholders) */
 const WK=[6,1,2,5,4,3];
-const wgrid=document.getElementById('wgrid'),wf=document.getElementById('wf');
-const groups=['الكل',...new Set(S.map(x=>x.g))];
-wf.innerHTML=groups.map((g,i)=>`<button type="button" class="goal" data-f="${i}" aria-pressed="${i===0}">${g}</button>`).join('');
-wgrid.innerHTML=WK.map((si,i)=>`<button type="button" class="wc" data-i="${i}" data-g="${S[si].g}"><canvas data-s="${S[si].shape}" aria-hidden="true"></canvas><div><small>${S[si].t}</small><h3>اسم المشروع ${AR(i+1)}</h3><p>اسم العميل · السنة</p></div></button>`).join('');
+const wgrid=document.getElementById('wgrid');
+wgrid.innerHTML=WK.map((si,i)=>`<button type="button" class="wc" data-i="${i}" ><canvas data-s="${S[si].shape}" aria-hidden="true"></canvas><div><h3>اسم المشروع ${AR(i+1)}</h3><p>اسم العميل · السنة</p></div></button>`).join('');
 const drawCover=c=>{const W=c.clientWidth,H=c.clientHeight;if(!W)return;const d=Math.min(devicePixelRatio||1,2);c.width=W*d;c.height=H*d;const x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);
   const pts=targets[c.dataset.s],sz=H*.78,x0=(W-sz)/2,y0=(H-sz)/2;
   for(const [u,v,r] of pts){x.fillStyle=r?'#D63649':'rgba(250,248,245,.85)';x.beginPath();x.arc(x0+u*sz,y0+v*sz,Math.max(1.2,sz/200),0,6.283);x.fill()}};
 const covRO=new ResizeObserver(es=>es.forEach(e=>drawCover(e.target)));
 wgrid.querySelectorAll('canvas').forEach(c=>covRO.observe(c));
-wf.addEventListener('click',e=>{const b=e.target.closest('.goal');if(!b)return;const f=+b.dataset.f;
-  wf.querySelectorAll('.goal').forEach(x=>x.setAttribute('aria-pressed',x===b));
-  wgrid.querySelectorAll('.wc').forEach(c=>c.hidden=f>0&&c.dataset.g!==groups[f])});
 const dlg=document.getElementById('wdlg'),wb=document.getElementById('wdBody');let lastWc=null;
 const closeW=()=>{dlg.hidden=true;lastWc&&lastWc.focus()};
 wgrid.addEventListener('click',e=>{const c=e.target.closest('.wc');if(!c)return;lastWc=c;const si=WK[+c.dataset.i];
-  wb.innerHTML=`<small style="color:var(--red);font-weight:500">${S[si].t}</small><h3 id="wdT">اسم المشروع ${AR(+c.dataset.i+1)}</h3><dl><dt>العميل</dt><dd>يُضاف لاحقاً</dd><dt>التحدي</dt><dd>ما المشكلة التي جاء بها العميل؟ يُضاف لاحقاً</dd><dt>الحل</dt><dd>ما الذي صممناه ونفذناه؟ يُضاف لاحقاً</dd><dt>النتيجة</dt><dd>رقم واحد واضح يقيس الأثر. يُضاف لاحقاً</dd><dt>الصور</dt><dd>صور المشروع أو الفيديو. تُضاف لاحقاً</dd></dl>`;
+  wb.innerHTML=`<h3 id="wdT">اسم المشروع ${AR(+c.dataset.i+1)}</h3><dl><dt>العميل</dt><dd>يُضاف لاحقاً</dd><dt>التحدي</dt><dd>ما المشكلة التي جاء بها العميل؟ يُضاف لاحقاً</dd><dt>الحل</dt><dd>ما الذي صممناه ونفذناه؟ يُضاف لاحقاً</dd><dt>النتيجة</dt><dd>رقم واحد واضح يقيس الأثر. يُضاف لاحقاً</dd><dt>الصور</dt><dd>صور المشروع أو الفيديو. تُضاف لاحقاً</dd></dl>`;
   dlg.hidden=false;document.getElementById('wx').focus()});
 document.getElementById('wx').addEventListener('click',closeW);
 dlg.addEventListener('click',e=>{if(e.target===dlg)closeW()});
