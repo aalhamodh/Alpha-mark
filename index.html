@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ألفا مارك إيجنسي — مضاعفة الأثر</title>
+<style>
+/* VOICE: واثق، قصير الجمل، بلا مبالغة: «نصمم حملتك ونقيس نتائجها».
+   IDEA: الأثر نقطة. نقرة واحدة تصنع موجة، والموجة تتضاعف، كما يتضاعف أثر العلامة.
+   PICTURE: حقل نقاط حي في الواجهة، ومسرح تتجمع فيه النقاط على هيئة كل خدمة من الخدمات التسع.
+   COLOUR and TYPE: حبر #18161E وعاجي #FAF8F5 حقول كاملة، أحمر ألفا للنقطة الواحدة المهمة؛ ثمانية سيرف ديسبلاي للعناوين، سانس للنص، سيرف تكست للمقدمات.
+   LAYOUT: واجهة بعرض الشاشة، ثم مسرح الخدمات (قائمة يمين ومسرح يسار)، ثم المنهج على العاجي، ثم بناء الطلب، ثم تذييل على الشريط. */
+@font-face{font-family:"TS";src:url(fonts/thmanyah-sans-Light.woff2) format("woff2");font-weight:300;font-display:swap}
+@font-face{font-family:"TS";src:url(fonts/thmanyah-sans-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"TS";src:url(fonts/thmanyah-sans-Medium.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"TS";src:url(fonts/thmanyah-sans-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"TD";src:url(fonts/thmanyah-serif-display-Medium.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"TD";src:url(fonts/thmanyah-serif-display-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"TD";src:url(fonts/thmanyah-serif-display-Black.woff2) format("woff2");font-weight:900;font-display:swap}
+@font-face{font-family:"TT";src:url(fonts/thmanyah-serif-text-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+:root{color-scheme:dark;--ink:#18161E;--red:#D63649;--ivory:#FAF8F5;--graph:#45424C;--steel:#8E8A93;--sans:"TS",system-ui,"Segoe UI",Tahoma,sans-serif;--disp:"TD","TS",serif;--text:"TT","TS",serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--ink);color:var(--ivory);font:300 17px/1.75 var(--sans);overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-family:var(--disp);font-weight:700;line-height:1.1;margin:0;text-wrap:balance}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(56px,8vw,120px) max(5vw,16px);position:relative}
+.ivory{background:var(--ivory);color:var(--ink)}
+.ribbon{height:7px;background:linear-gradient(90deg,#7d1c2a,var(--red) 40%,#ef6b7b 70%,var(--red));position:relative;margin-bottom:12px}
+.ribbon::after{content:"";position:absolute;inset-inline:0;bottom:-8px;height:1px;background:var(--steel)}
+.kicker{font:500 15px/1.4 var(--sans);color:var(--steel);display:flex;gap:10px;align-items:center;margin-bottom:18px}
+.kicker b{color:var(--red);font-family:var(--disp);font-size:20px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;border:1px solid currentColor;background:none;color:inherit;font:500 16px var(--sans);cursor:pointer;text-decoration:none;transition:background .25s,color .25s,border-color .25s}
+.btn.solid{background:var(--red);border-color:var(--red);color:#fff}
+.btn:hover{background:var(--ivory);color:var(--ink);border-color:var(--ivory)}
+.ivory .btn:hover{background:var(--ink);color:var(--ivory);border-color:var(--ink)}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+/* header */
+header{position:fixed;top:0;inset-inline:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px max(5vw,16px);background:rgba(24,22,30,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(142,138,147,.18)}
+header img{height:44px;width:auto;display:block}
+nav{display:flex;gap:clamp(12px,2.4vw,32px);align-items:center;font-size:15px;font-weight:400}
+nav a{text-decoration:none;color:#cfcbd3;position:relative;padding:8px 0}
+nav a::after{content:"";position:absolute;inset-inline:0;bottom:2px;height:2px;background:var(--red);transform:scaleX(0);transition:transform .3s;transform-origin:right}
+nav a:hover::after{transform:scaleX(1)}
+nav .btn{min-height:40px;padding:0 18px}
+@media(max-width:760px){nav a:not(.btn){display:none}header img{height:36px}}
+/* hero */
+.hero{min-height:100svh;display:grid;align-items:end;padding:120px max(5vw,16px) 40px;position:relative;overflow:hidden;cursor:crosshair}
+#field{position:absolute;inset:0;width:100%;height:100%}
+.hero .wrap{position:relative;width:100%;pointer-events:none}
+.hero h1{font-size:clamp(64px,13vw,188px);font-weight:900;line-height:1;letter-spacing:-.01em}
+.hero h1 i{font-style:normal;color:var(--red)}
+.hero p{font:400 clamp(18px,2vw,24px)/1.7 var(--text);color:#d9d5dc;max-width:34ch;margin:20px 0 30px}
+.hero .row{display:flex;flex-wrap:wrap;gap:12px;pointer-events:auto}
+.hint{position:absolute;inset-inline-end:max(5vw,16px);top:108px;display:flex;gap:12px;align-items:center;font-size:14px;color:var(--steel);pointer-events:none}
+.hint .n{font:700 34px/1 var(--disp);color:var(--ivory);min-width:2ch}
+.hint .n.hit{color:var(--red)}
+.heroband{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:56px;font-size:14px;color:var(--steel)}
+.heroband span{border-top:1px solid rgba(142,138,147,.35);padding-top:10px}
+/* goal route */
+.route{background:#1f1d27;border-block:1px solid rgba(142,138,147,.18);padding:clamp(36px,5vw,64px) max(5vw,16px)}
+.route .top{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:end;justify-content:space-between;margin-bottom:22px}
+.route h2{font-size:clamp(28px,3.6vw,42px)}
+.route .top p{margin:6px 0 0;color:var(--steel);font-size:16px}
+.goals{display:flex;flex-wrap:wrap;gap:8px}
+.goal{min-height:44px;border-radius:999px;border:1px solid rgba(142,138,147,.4);background:none;color:#e6e2e8;padding:0 18px;font:400 15px var(--sans);cursor:pointer;transition:all .2s}
+.goal:hover{border-color:var(--ivory)}
+.goal[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.path{position:relative;display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:16px;margin-top:40px;padding-top:34px}
+.path::before{content:"";position:absolute;top:9px;inset-inline:0;height:2px;background:rgba(142,138,147,.25)}
+.path .ln{position:absolute;top:8px;inset-inline:0;height:4px;background:linear-gradient(270deg,#7d1c2a,var(--red) 60%,#ef6b7b);transform-origin:right;transform:scaleX(0);transition:transform 1.1s cubic-bezier(.6,0,.2,1)}
+.path.on .ln{transform:scaleX(1)}
+.node{position:relative;background:none;border:0;padding:0;text-align:start;color:inherit;font:inherit;cursor:pointer;opacity:0;transform:translateY(10px);transition:opacity .5s,transform .5s}
+.path.on .node{opacity:1;transform:none}
+.node::before{content:"";position:absolute;top:-32px;inset-inline-start:0;width:16px;height:16px;border-radius:50%;background:var(--ink);border:3px solid var(--red);transition:transform .3s}
+.node:hover::before{transform:scale(1.35)}
+.node small{display:block;font:500 13px var(--sans);color:var(--red);margin-bottom:4px}
+.node b{display:block;font:500 17px/1.45 var(--sans);color:var(--ivory)}
+.node span{display:block;font-size:14px;color:var(--steel);margin-top:4px}
+.route .act{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:30px;color:var(--steel);font-size:14px}
+.svcbtn.rec span::after{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--red);margin-inline-start:10px;vertical-align:middle}
+@media(max-width:700px){.path{grid-template-columns:minmax(0,1fr);padding-top:0;padding-inline-start:34px;gap:22px}.path::before{top:0;bottom:0;width:2px;height:auto;inset-inline-start:7px;inset-inline-end:auto}.path .ln{top:0;bottom:0;width:4px;height:auto;inset-inline-start:6px;inset-inline-end:auto;transform:scaleY(0);transform-origin:top}.path.on .ln{transform:scaleY(1)}.node::before{top:4px;inset-inline-start:-34px}}
+/* services */
+.svc h2{font-size:clamp(36px,5vw,56px);max-width:16ch}
+.svc .lead{font:400 19px/1.8 var(--text);color:#cfcbd3;max-width:52ch;margin:16px 0 48px}
+.stagegrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,56px);align-items:start}
+.list{display:flex;flex-direction:column}
+.grp{font:500 13px/1 var(--sans);color:var(--red);margin:22px 0 6px}
+.grp:first-child{margin-top:0}
+.svcbtn{display:flex;gap:14px;align-items:baseline;width:100%;text-align:start;background:none;border:0;border-bottom:1px solid rgba(142,138,147,.22);color:#a9a5ae;padding:12px 0;min-height:48px;font:400 clamp(16px,1.6vw,19px)/1.45 var(--sans);cursor:pointer;transition:color .25s,padding .3s}
+.svcbtn em{font:700 14px var(--disp);font-style:normal;color:var(--graph);transition:color .25s}
+.svcbtn:hover{color:var(--ivory)}
+.svcbtn[aria-selected=true]{color:var(--ivory);font-weight:500;padding-inline-start:10px}
+.svcbtn[aria-selected=true] em{color:var(--red)}
+.stage{position:sticky;top:92px;background:#1f1d27;border:1px solid rgba(142,138,147,.18);border-radius:28px;overflow:hidden}
+.fig{position:relative;aspect-ratio:1/0.82}
+.fig canvas{position:absolute;inset:0;width:100%;height:100%}
+.detail{padding:24px clamp(20px,3vw,36px) 30px;border-top:1px solid rgba(142,138,147,.18)}
+.detail h3{font-size:clamp(24px,2.6vw,32px);margin-bottom:8px}
+.detail p{margin:0 0 16px;color:#cfcbd3}
+.detail ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.detail li{font-size:14px;border:1px solid rgba(142,138,147,.35);border-radius:999px;padding:6px 14px;color:#e6e2e8}
+.prog{position:absolute;top:18px;inset-inline-end:20px;font:500 13px var(--sans);color:var(--steel);display:flex;gap:8px;align-items:center}
+.prog i{display:block;width:60px;height:2px;background:rgba(142,138,147,.3);overflow:hidden}
+.prog i b{display:block;height:100%;width:0;background:var(--red)}
+@media(max-width:860px){.stagegrid{grid-template-columns:minmax(0,1fr)}.stage{position:relative;top:0;order:-1}.list{flex-direction:row;overflow-x:auto;gap:8px;scroll-snap-type:x mandatory;padding-bottom:6px}.grp{display:none}.svcbtn{flex:none;width:auto;border:1px solid rgba(142,138,147,.3);border-radius:999px;padding:8px 16px;scroll-snap-align:start;font-size:15px}.svcbtn[aria-selected=true]{background:var(--ivory);color:var(--ink);padding-inline-start:16px}}
+/* method */
+.statement{font:400 clamp(24px,3.2vw,40px)/1.6 var(--text);max-width:30ch;margin:0 0 clamp(48px,6vw,88px)}
+.statement b{font-weight:400;color:var(--red)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,40px);position:relative;padding-top:44px}
+.track{position:absolute;top:10px;inset-inline:0;height:4px;background:#e7e3de}
+.track b{position:absolute;inset:0;background:linear-gradient(270deg,#7d1c2a,var(--red));transform-origin:right;transform:scaleX(var(--p,0))}
+.step{position:relative}
+.step::before{content:"";position:absolute;top:-42px;inset-inline-start:0;width:20px;height:20px;border-radius:50%;background:var(--ivory);border:4px solid var(--red)}
+.step h3{font-size:clamp(26px,3vw,36px);margin-bottom:10px}
+.step p{margin:0;color:var(--graph)}
+.values{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:clamp(48px,6vw,80px)}
+.values div{background:var(--ink);color:var(--ivory);border-radius:22px;padding:26px 24px;min-height:150px;display:flex;flex-direction:column;justify-content:space-between}
+.values h4{margin:0;font:700 26px var(--disp)}
+.values p{margin:12px 0 0;color:#cfcbd3;font-size:16px}
+@media(max-width:700px){.steps,.values,.heroband{grid-template-columns:minmax(0,1fr)}.steps{padding-top:0;padding-inline-start:40px}.track{top:0;bottom:0;width:4px;height:auto;inset-inline-start:8px;inset-inline-end:auto}.track b{transform:scaleY(var(--p,0));transform-origin:top}.step{margin-bottom:28px}.step::before{top:4px;inset-inline-start:-40px}}
+/* brief */
+.brief{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(24px,4vw,56px)}
+.brief h2{font-size:clamp(36px,5vw,56px);margin-bottom:14px}
+.brief .lead{color:var(--graph);margin:0 0 28px;font:400 19px/1.8 var(--text)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.chip{min-height:44px;border-radius:999px;border:1px solid #cfcac4;background:#fff;color:var(--ink);padding:0 16px;font:400 15px var(--sans);cursor:pointer;transition:all .2s}
+.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--ivory)}
+.chip[aria-pressed=true]::before{content:"● ";color:var(--red)}
+label{display:block;font-weight:500;font-size:15px;margin-bottom:6px}
+input,textarea,select{width:100%;font:400 16px var(--sans);color:var(--ink);background:#fff;border:1px solid #cfcac4;border-radius:14px;padding:12px 14px;margin-bottom:16px}
+textarea{min-height:110px;resize:vertical}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.sheet{background:var(--ink);color:var(--ivory);border-radius:28px;padding:30px;position:sticky;top:92px;align-self:start;overflow:hidden}
+.sheet img{height:40px;width:auto;display:block;margin-bottom:22px}
+.sheet pre{white-space:pre-wrap;font:300 16px/1.9 var(--sans);margin:0 0 22px;min-height:220px;color:#e6e2e8}
+.sheet .ribbon{margin:0 -30px 30px}
+.note{font-size:13px;color:var(--steel);margin-top:14px}
+@media(max-width:860px){.brief{grid-template-columns:minmax(0,1fr)}.sheet{position:relative;top:0}}
+@media(max-width:480px){.two{grid-template-columns:minmax(0,1fr)}}
+/* footer */
+footer{padding:60px max(5vw,16px) 34px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:28px;justify-content:space-between;align-items:end}
+footer img{height:72px;width:auto}
+footer p{margin:0;color:var(--steel);font-size:14px}
+footer .big{font:700 clamp(28px,4vw,46px)/1.2 var(--disp);color:var(--ivory)}
+footer .big i{font-style:normal;color:var(--red)}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.path .ln,.node{transition:none}.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+  <a href="#top" aria-label="ألفا مارك إيجنسي، الرئيسية"><img src="logo.png" alt="ألفا مارك إيجنسي، مضاعفة الأثر"></a>
+  <nav aria-label="الأقسام">
+    <a href="#services">الخدمات</a>
+    <a href="#method">منهجنا</a>
+    <a href="#brief">ابدأ مشروعك</a>
+    <a class="btn solid" href="#brief">اطلب عرضًا</a>
+  </nav>
+</header>
+
+<section class="hero" id="top" aria-label="الواجهة">
+  <canvas id="field" aria-hidden="true"></canvas>
+  <div class="hint" aria-live="polite"><span class="n" id="count">١</span><span id="hintText">انقر في أي مكان.<br>نقرة واحدة، أثر يتضاعف.</span></div>
+  <div class="wrap">
+    <h1>مضاعفة<br>الأثر<i>.</i></h1>
+    <p>ألفا مارك إيجنسي للدعاية والإعلان: نبني العلامات، ونصنع المحتوى، ونقيس النتائج.</p>
+    <div class="row">
+      <a class="btn solid" href="#services">استكشف خدماتنا</a>
+      <a class="btn" href="#brief">ابدأ مشروعك</a>
+    </div>
+    <div class="heroband"><span>على الشاشة: منصات، حملات، برمجة، ذكاء اصطناعي</span><span>في الهوية: محتوى، تصميم، واجهات</span><span>في المكان: مطبوعات، شاشات، أجنحة معارض</span></div>
+  </div>
+</section>
+
+<section class="route" id="route" aria-label="ابدأ من هدفك">
+  <div class="wrap">
+    <div class="top"><div><h2>ابدأ من هدفك، لا من الخدمة.</h2><p>اختر ما تريد تحقيقه، ونرسم لك الطريق بالخدمات المناسبة وترتيبها.</p></div></div>
+    <div class="goals" id="goals" role="group" aria-label="الأهداف"></div>
+    <div class="path" id="path"><i class="ln"></i></div>
+    <div class="act"><button class="btn solid" type="button" id="toBrief">أضف هذا المسار إلى طلبك</button><span>الخدمات المقترحة معلّمة بنقطة حمراء في القائمة أدناه.</span></div>
+  </div>
+</section>
+
+<section class="band svc" id="services">
+  <div class="wrap">
+    <div class="kicker reveal"><b>٩</b> خدمات، معيار واحد</div>
+    <h2 class="reveal">كل خدمة نقطة بداية لأثر أكبر.</h2>
+    <p class="lead reveal">اختر خدمة، وشاهد النقاط تتجمع على هيئتها. نعمل مع العلامة من لحظة تأسيسها حتى حضورها في الشارع والشاشة.</p>
+    <div class="stagegrid">
+      <div class="list" role="tablist" aria-label="الخدمات" id="list"></div>
+      <div class="stage reveal">
+        <div class="fig"><canvas id="morph" aria-hidden="true"></canvas>
+          <div class="prog"><span id="pn">١ / ٩</span><i><b id="pb"></b></i></div></div>
+        <div class="detail" role="tabpanel" id="detail" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band ivory" id="method">
+  <div class="wrap">
+    <div class="kicker reveal"><b>•</b> منهجنا</div>
+    <p class="statement reveal">ألفا مارك إيجنسي تؤمن أن الفكرة الجيدة <b>تُقاس بأثرها</b>. نلتزم بمعيار واحد: أن يتضاعف أثر عملائنا.</p>
+    <div class="steps" id="steps">
+      <div class="track"><b></b></div>
+      <div class="step reveal"><h3>نبني العلامة</h3><p>نحدد ما تقوله العلامة ولمن، ثم نرسم هويتها وصوتها ونقاط ظهورها.</p></div>
+      <div class="step reveal"><h3>نصنع المحتوى</h3><p>نكتب ونصمم ونصوّر وننفذ، على الشاشة وفي المطبوعة وفي المعرض.</p></div>
+      <div class="step reveal"><h3>نقيس النتائج</h3><p>نتابع الأرقام أسبوعًا بأسبوع، ونعدّل حتى يتضاعف الأثر.</p></div>
+    </div>
+    <div class="values">
+      <div class="reveal"><h4>الإتقان</h4><p>تفاصيل محسوبة في كل تصميم وسطر.</p></div>
+      <div class="reveal"><h4>الوضوح</h4><p>رسالة مباشرة يفهمها الجمهور من أول نظرة.</p></div>
+      <div class="reveal"><h4>الأثر</h4><p>نتائج تُقاس بالأرقام، لا بالانطباعات.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band ivory" id="brief" style="padding-top:0">
+  <div class="wrap brief">
+    <form id="form" novalidate>
+      <div class="ribbon" style="margin-bottom:56px"></div>
+      <h2>ابدأ مشروعك.</h2>
+      <p class="lead">اختر ما تحتاجه، واكتب هدفك في سطرين. نجهّز لك ملخص طلب جاهزًا للإرسال.</p>
+      <label id="lblS">الخدمات المطلوبة</label>
+      <div class="chips" id="chips" role="group" aria-labelledby="lblS"></div>
+      <div class="two">
+        <div><label for="fName">الاسم</label><input id="fName" autocomplete="name" placeholder="مثال: سارة العتيبي"></div>
+        <div><label for="fOrg">الجهة</label><input id="fOrg" autocomplete="organization" placeholder="مثال: متجر ورد"></div>
+      </div>
+      <div class="two">
+        <div><label for="fTime">موعد الإطلاق</label><select id="fTime"><option>خلال شهر</option><option selected>خلال ٣ أشهر</option><option>خلال ٦ أشهر</option><option>لم يتحدد بعد</option></select></div>
+        <div><label for="fCity">المدينة</label><input id="fCity" placeholder="مثال: الرياض"></div>
+      </div>
+      <label for="fGoal">الهدف</label>
+      <textarea id="fGoal" placeholder="مثال: نريد مضاعفة الطلبات عبر المتجر قبل موسم رمضان."></textarea>
+    </form>
+    <aside class="sheet" aria-label="ملخص الطلب">
+      <img src="logo.png" alt="">
+      <div class="ribbon"></div>
+      <pre id="out"></pre>
+      <button class="btn solid" type="button" id="copy">نسخ الملخص</button>
+      <p class="note" id="copyNote">بيانات التواصل الرسمية تُضاف هنا عند الإطلاق.</p>
+    </aside>
+  </div>
+</section>
+
+<footer>
+  <div class="ribbon" style="margin-bottom:56px"></div>
+  <div class="wrap">
+    <div><img src="logo.png" alt="ألفا مارك إيجنسي، مضاعفة الأثر"><p style="margin-top:14px">ألفا مارك إيجنسي للدعاية والإعلان</p></div>
+    <div style="text-align:end"><p class="big">علامة واضحة،<br><i>وأثر مضاعف.</i></p><p style="margin-top:12px">© ٢٠٢٦ ألفا مارك إيجنسي</p></div>
+  </div>
+</footer>
+
+<script>
+{
+const AR=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const RED=[214,54,73],STEEL=[142,138,147],IV=[250,248,245];
+
+const S=[
+ {g:'على الشاشة',t:'إدارة منصات وسائل التواصل الاجتماعي',d:'نخطط وننشر ونتفاعل مع جمهورك يوميًا، ونقيس ما يتحرك فعلًا.',i:['خطة محتوى شهرية','إدارة المجتمع والردود','تقارير أداء شهرية','سناب شات، إكس، إنستغرام، تيك توك'],shape:'social'},
+ {g:'على الشاشة',t:'إدارة الحملات الإعلانية',d:'نصمم حملتك ونقيس نتائجها. كل ريال في الميزانية له سبب.',i:['استهداف وتوزيع الميزانية','اختبار نسخ الإعلانات','لوحة نتائج أسبوعية','تحسين تكلفة الاكتساب'],shape:'ads'},
+ {g:'على الشاشة',t:'التطوير والبرمجة',d:'مواقع ومتاجر وتطبيقات سريعة، تخدم هدفًا واحدًا: أن يتحول الزائر إلى عميل.',i:['مواقع تعريفية ومتاجر','تطبيقات ويب وجوال','ربط الأنظمة وبوابات الدفع','استضافة وصيانة'],shape:'code'},
+ {g:'على الشاشة',t:'الأتمتة والذكاء الاصطناعي',d:'نختصر العمل المتكرر، ونحوّل بياناتك إلى قرارات أسرع.',i:['مساعد محادثة لخدمة العملاء','أتمتة التسويق والمبيعات','تقارير آلية','ربط الأدوات ببعضها'],shape:'ai'},
+ {g:'في الهوية والمحتوى',t:'صناعة المحتوى',d:'نكتب ونصوّر ونحرر محتوى يُفهم من أول نظرة، ويُتذكر بعدها.',i:['كتابة إبداعية ونصوص إعلانية','تصوير فوتوغرافي وفيديو','موشن جرافيك ومونتاج','محتوى المؤثرين'],shape:'play'},
+ {g:'في الهوية والمحتوى',t:'التصميم وإدارة الواجهات',d:'هويات بصرية وواجهات استخدام متسقة في كل نقطة يلتقي فيها جمهورك بعلامتك.',i:['الهوية البصرية ودليلها','تصميم واجهات وتجربة المستخدم','أنظمة تصميم','إدارة الواجهات وتحديثها'],shape:'ui'},
+ {g:'في الشارع والمكان',t:'الطباعة والتوريد والتركيب للمطبوعات والإعلانات',d:'من الملف إلى الشارع: نطبع ونورّد ونركّب، بنفس دقة التصميم.',i:['مطبوعات تجارية وتغليف','لوحات خارجية وواجهات محلات','رول أب وستاندات وفينيل','تركيب في الموقع'],shape:'print'},
+ {g:'في الشارع والمكان',t:'توريد وتركيب الشاشات وأجهزة العرض',d:'شاشات تعرض علامتك بوضوح، من الواجهة إلى قاعة الاجتماعات.',i:['شاشات LED داخلية وخارجية','شاشات عرض تفاعلية','تركيب وتشغيل','صيانة دورية'],shape:'screen'},
+ {g:'في الشارع والمكان',t:'تصميم أجنحة المعارض',d:'جناح يوقف الزائر ويشرح علامتك في ثوانٍ، من الرسم ثلاثي الأبعاد حتى يوم الافتتاح.',i:['تصميم ثلاثي الأبعاد','تنفيذ وتركيب في الموقع','شاشات ومطبوعات الجناح','إدارة الجناح أثناء الفعالية'],shape:'booth'}
+];
+
+
+/* ===== hero field: ripples that double ===== */
+const fc=document.getElementById('field'),fx=fc.getContext('2d');
+const hero=document.querySelector('.hero'),cnt=document.getElementById('count'),hint=document.getElementById('hintText');
+let FW,FH,dots=[],rip=[],mouse={x:-1e4,y:-1e4},total=0,dpr=1;
+const GAP=24;
+function sizeField(){
+  dpr=Math.min(devicePixelRatio||1,2);FW=hero.clientWidth;FH=hero.clientHeight;
+  fc.width=FW*dpr;fc.height=FH*dpr;fx.setTransform(dpr,0,0,dpr,0,0);
+  dots=[];for(let y=GAP/2;y<FH;y+=GAP)for(let x=GAP/2;x<FW;x+=GAP)dots.push({x,y,e:0});
+}
+const heroRO=new ResizeObserver(sizeField);heroRO.observe(hero);
+function addRipple(x,y,gen){rip.push({x,y,r:0,gen,sp:false});total++;cnt.textContent=AR(total);cnt.classList.add('hit');clearTimeout(addRipple.t);addRipple.t=setTimeout(()=>cnt.classList.remove('hit'),400)}
+hero.addEventListener('pointermove',e=>{const b=hero.getBoundingClientRect();mouse.x=e.clientX-b.left;mouse.y=e.clientY-b.top});
+hero.addEventListener('pointerleave',()=>{mouse.x=mouse.y=-1e4});
+hero.addEventListener('click',e=>{if(e.target.closest('a'))return;const b=hero.getBoundingClientRect();total=0;addRipple(e.clientX-b.left,e.clientY-b.top,0);hint.innerHTML='أثر واحد،<br>صار يتضاعف.'});
+function drawField(){
+  fx.clearRect(0,0,FW,FH);
+  for(const r of rip){r.r+=RM?6:3.2;
+    if(!r.sp&&r.r>130&&r.gen<3){r.sp=true;for(let k=0;k<2;k++){const a=Math.random()*6.28;addRipple(r.x+Math.cos(a)*r.r,r.y+Math.sin(a)*r.r,r.gen+1)}}}
+  rip=rip.filter(r=>r.r<420);
+  for(const d of dots){
+    for(const r of rip){const dd=Math.hypot(d.x-r.x,d.y-r.y);if(Math.abs(dd-r.r)<10)d.e=Math.max(d.e,1-r.r/460)}
+    const mx=d.x-mouse.x,my=d.y-mouse.y,md=Math.hypot(mx,my),inf=md<150?(1-md/150):0;
+    const ox=md>0?mx/md*inf*14:0,oy=md>0?my/md*inf*14:0;
+    const e=d.e;d.e*=.94;
+    const c=e>.05?RED:STEEL,al=.22+inf*.4+e*.78;
+    fx.fillStyle=`rgba(${c[0]},${c[1]},${c[2]},${al})`;
+    const s=1.3+inf*1.4+e*2.6;
+    fx.beginPath();fx.arc(d.x+ox,d.y+oy,s,0,6.283);fx.fill();
+  }
+}
+/* ===== services morph stage ===== */
+const mc=document.getElementById('morph'),mx=mc.getContext('2d'),fig=mc.parentElement;
+const N=760,P=[];let MW=1,MH=1,cur=0,auto=true,tSel=0;
+for(let i=0;i<N;i++)P.push({x:Math.random(),y:Math.random(),tx:.5,ty:.5,vx:0,vy:0,c:0,tc:0,ph:Math.random()*6.28});
+const off=document.createElement('canvas');off.width=off.height=240;const ox=off.getContext('2d');
+const W='#fff',R='#f00';
+const rr=(x,y,w,h,r)=>{ox.beginPath();ox.roundRect?ox.roundRect(x,y,w,h,r):ox.rect(x,y,w,h)};
+const draws={
+ social(){ox.strokeStyle=W;ox.lineWidth=14;rr(28,36,184,132,42);ox.stroke();ox.fillStyle=W;ox.beginPath();ox.moveTo(64,160);ox.lineTo(48,208);ox.lineTo(104,166);ox.fill();
+   ox.fillStyle=R;ox.beginPath();ox.moveTo(120,138);ox.bezierCurveTo(60,100,86,58,120,84);ox.bezierCurveTo(154,58,180,100,120,138);ox.fill()},
+ ads(){ox.fillStyle=W;[[30,150,30],[76,120,60],[122,96,84],[168,66,114]].forEach(([x,y,h])=>ox.fillRect(x,180-h+0,34,h));ox.fillRect(20,188,200,8);
+   ox.strokeStyle=R;ox.lineWidth=12;ox.lineCap='round';ox.beginPath();ox.moveTo(30,120);ox.lineTo(92,84);ox.lineTo(130,100);ox.lineTo(196,40);ox.stroke();
+   ox.fillStyle=R;ox.beginPath();ox.moveTo(212,24);ox.lineTo(206,64);ox.lineTo(172,40);ox.fill()},
+ code(){ox.strokeStyle=W;ox.lineWidth=18;ox.lineCap='round';ox.lineJoin='round';ox.beginPath();ox.moveTo(80,64);ox.lineTo(28,120);ox.lineTo(80,176);ox.moveTo(160,64);ox.lineTo(212,120);ox.lineTo(160,176);ox.stroke();
+   ox.strokeStyle=R;ox.beginPath();ox.moveTo(136,48);ox.lineTo(104,192);ox.stroke()},
+ ai(){const L=[[40,[60,120,180]],[120,[40,95,145,200]],[200,[90,150]]];ox.strokeStyle=W;ox.lineWidth=4;
+   for(let a=0;a<2;a++)for(const y1 of L[a][1])for(const y2 of L[a+1][1]){ox.beginPath();ox.moveTo(L[a][0],y1);ox.lineTo(L[a+1][0],y2);ox.stroke()}
+   L.forEach(([x,ys],li)=>ys.forEach((y,k)=>{ox.fillStyle=(li===1&&k===1)||li===2&&k===0?R:W;ox.beginPath();ox.arc(x,y,15,0,7);ox.fill()}))},
+ play(){ox.strokeStyle=W;ox.lineWidth=14;ox.beginPath();ox.arc(120,120,94,0,7);ox.stroke();ox.fillStyle=R;ox.beginPath();ox.moveTo(96,74);ox.lineTo(168,120);ox.lineTo(96,166);ox.fill()},
+ ui(){ox.strokeStyle=W;ox.lineWidth=12;rr(20,34,200,172,20);ox.stroke();ox.fillStyle=W;ox.fillRect(20,70,200,8);
+   ox.fillStyle=R;[46,68,90].forEach(x=>{ox.beginPath();ox.arc(x,52,7,0,7);ox.fill()});
+   ox.fillStyle=W;ox.fillRect(40,96,72,90);ox.fillRect(128,96,72,12);ox.fillRect(128,122,52,12);ox.fillStyle=R;ox.fillRect(128,160,60,26)},
+ print(){ox.strokeStyle=W;ox.lineWidth=10;rr(64,22,140,170,8);ox.stroke();rr(48,38,140,170,8);ox.stroke();ox.fillStyle='#000';ox.fillRect(36,54,140,170);
+   ox.strokeStyle=W;rr(36,54,140,170,8);ox.stroke();
+   ox.fillStyle=R;for(let y=0;y<6;y++)for(let x=0;x<5;x++){const r=2+(x+y)*1.1;ox.beginPath();ox.arc(58+x*24,78+y*24,Math.min(r,10),0,7);ox.fill()}},
+ screen(){ox.strokeStyle=W;ox.lineWidth=14;rr(16,30,208,132,14);ox.stroke();ox.fillStyle=R;ox.fillRect(36,50,168,92);ox.fillStyle=W;ox.fillRect(110,162,20,36);ox.fillRect(66,198,108,12)},
+ booth(){ox.strokeStyle=W;ox.lineWidth=8;ox.lineJoin='round';
+   ox.beginPath();ox.moveTo(120,214);ox.lineTo(224,160);ox.lineTo(120,112);ox.lineTo(16,160);ox.closePath();ox.stroke();
+   ox.fillStyle=W;ox.beginPath();ox.moveTo(16,160);ox.lineTo(16,58);ox.lineTo(120,10);ox.lineTo(120,112);ox.fill();
+   ox.fillStyle='#000';ox.beginPath();ox.moveTo(28,150);ox.lineTo(28,70);ox.lineTo(108,34);ox.lineTo(108,116);ox.fill();
+   ox.fillStyle=R;ox.beginPath();ox.moveTo(120,112);ox.lineTo(120,10);ox.lineTo(224,58);ox.lineTo(224,160);ox.fill();
+   ox.fillStyle=W;ox.beginPath();ox.moveTo(92,186);ox.lineTo(150,156);ox.lineTo(150,130);ox.lineTo(92,160);ox.fill()}
+};
+const targets={};
+for(const k in draws){ox.fillStyle='#000';ox.fillRect(0,0,240,240);ox.save();draws[k]();ox.restore();
+  const im=ox.getImageData(0,0,240,240).data,pts=[];
+  for(let y=0;y<240;y+=5)for(let x=0;x<240;x+=5){const i=(y*240+x)*4;if(im[i]>128)pts.push([x/240,y/240,im[i+1]<100?1:0])}
+  for(let i=pts.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[pts[i],pts[j]]=[pts[j],pts[i]]}
+  targets[k]=pts}
+function setShape(k){const pts=targets[k];P.forEach((p,i)=>{if(i<pts.length){p.tx=pts[i][0];p.ty=pts[i][1];p.tc=pts[i][2];p.free=false}else{p.free=true;p.tc=0;const a=Math.random()*6.28,r=.62+Math.random()*.4;p.tx=.5+Math.cos(a)*r;p.ty=.5+Math.sin(a)*r*.8}})}
+function sizeM(){dprM=Math.min(devicePixelRatio||1,2);MW=fig.clientWidth;MH=fig.clientHeight;mc.width=MW*dprM;mc.height=MH*dprM;mx.setTransform(dprM,0,0,dprM,0,0)}
+let dprM=1;const mRO=new ResizeObserver(sizeM);mRO.observe(fig);
+let mm={x:-1e4,y:-1e4};
+fig.addEventListener('pointermove',e=>{const b=fig.getBoundingClientRect();mm.x=e.clientX-b.left;mm.y=e.clientY-b.top});
+fig.addEventListener('pointerleave',()=>{mm.x=mm.y=-1e4});
+fig.addEventListener('click',()=>{P.forEach(p=>{p.vx+=(Math.random()-.5)*.06;p.vy+=(Math.random()-.5)*.06})});
+function drawM(t){
+  mx.clearRect(0,0,MW,MH);const sz=Math.min(MW,MH)*.74,x0=(MW-sz)/2,y0=(MH-sz)/2+6;
+  for(const p of P){
+    const wob=p.free?.012:.0025;
+    const tx=p.tx+Math.sin(t/900+p.ph)*wob,ty=p.ty+Math.cos(t/1100+p.ph)*wob;
+    p.vx+=(tx-p.x)*.045;p.vy+=(ty-p.y)*.045;
+    const px=x0+p.x*sz,py=y0+p.y*sz,dx=px-mm.x,dy=py-mm.y,d=Math.hypot(dx,dy);
+    if(d<80&&d>0){p.vx+=dx/d*(1-d/80)*.012;p.vy+=dy/d*(1-d/80)*.012}
+    p.vx*=.82;p.vy*=.82;p.x+=p.vx;p.y+=p.vy;p.c+=(p.tc-p.c)*.08;
+    const c=p.c>.5?RED:(p.free?STEEL:IV),al=p.free?.28:.92;
+    mx.fillStyle=`rgba(${c[0]},${c[1]},${c[2]},${al})`;
+    mx.beginPath();mx.arc(px,py,p.free?1.4:2.3,0,6.283);mx.fill();
+  }
+}
+/* list */
+const list=document.getElementById('list'),det=document.getElementById('detail');
+let lastG='';
+list.innerHTML=S.map((s,i)=>{const g=s.g!==lastG?`<div class="grp">${s.g}</div>`:'';lastG=s.g;return g+`<button class="svcbtn" role="tab" id="sv${i}" aria-selected="false" data-i="${i}"><em>${AR(i+1).padStart(2,'٠')}</em><span>${s.t}</span></button>`}).join('');
+const btns=[...list.querySelectorAll('.svcbtn')];
+function select(i,user){cur=i;tSel=performance.now();if(user)auto=false;setShape(S[i].shape);
+  btns.forEach((b,k)=>b.setAttribute('aria-selected',k===i));
+  const s=S[i];det.innerHTML=`<h3>${s.t}</h3><p>${s.d}</p><ul>${s.i.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+  document.getElementById('pn').textContent=`${AR(i+1)} / ${AR(S.length)}`;
+  if(user&&innerWidth<=860)btns[i].scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'})}
+list.addEventListener('click',e=>{const b=e.target.closest('.svcbtn');if(b)select(+b.dataset.i,true)});
+list.addEventListener('keydown',e=>{const k={ArrowDown:1,ArrowLeft:1,ArrowUp:-1,ArrowRight:-1}[e.key];if(k){e.preventDefault();const n=(cur+k+S.length)%S.length;select(n,true);btns[n].focus()}});
+let route=[];
+select(0,false);
+const pb=document.getElementById('pb');
+/* visibility gating */
+const vis={hero:true,stage:false};
+const visIO=new IntersectionObserver(es=>es.forEach(e=>vis[e.target===hero?'hero':'stage']=e.isIntersecting));
+visIO.observe(hero);visIO.observe(fig);
+function loop(t){
+  if(vis.hero)drawField();
+  if(vis.stage){drawM(t);
+    const el=t-tSel;pb.style.width=auto?Math.min(el/4200*100,100)+'%':'100%';
+    if(auto&&el>4200){const k=route.indexOf(cur);select(route.length?route[(k+1)%route.length]:(cur+1)%S.length,false)}}
+  requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+setTimeout(()=>{if(FW){total=0;addRipple(FW*.3,FH*.42,0)}},700);
+
+/* reveal + track */
+const revIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');revIO.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>revIO.observe(el));
+const steps=document.getElementById('steps');
+addEventListener('scroll',()=>{const b=steps.getBoundingClientRect(),p=Math.min(Math.max((innerHeight*.85-b.top)/(b.height+innerHeight*.35),0),1);steps.style.setProperty('--p',p.toFixed(3))},{passive:true});
+
+/* brief builder */
+const chips=document.getElementById('chips'),out=document.getElementById('out'),sel=new Set();
+let saved={};try{saved=JSON.parse(localStorage.getItem('am-brief')||'{}')}catch(e){}
+(saved.s||[]).forEach(i=>sel.add(i));
+chips.innerHTML=S.map((s,i)=>`<button type="button" class="chip" data-i="${i}" aria-pressed="${sel.has(i)}">${s.t}</button>`).join('');
+const F=['fName','fOrg','fTime','fCity','fGoal'].map(id=>document.getElementById(id));
+F.forEach(f=>{if(saved[f.id])f.value=saved[f.id]});
+function render(){
+  const v=Object.fromEntries(F.map(f=>[f.id,f.value.trim()]));
+  const sv=[...sel].sort((a,b)=>a-b).map(i=>'• '+S[i].t);
+  out.textContent=`طلب مشروع — ألفا مارك إيجنسي\n\nمن: ${v.fName||'—'}${v.fOrg?' · '+v.fOrg:''}${v.fCity?' · '+v.fCity:''}\nالإطلاق: ${v.fTime}\n\nالخدمات:\n${sv.length?sv.join('\n'):'لم تُحدد بعد، اختر من القائمة.'}\n\nالهدف:\n${v.fGoal||'اكتب هدفك في سطرين.'}`;
+  try{localStorage.setItem('am-brief',JSON.stringify({...v,s:[...sel]}))}catch(e){}
+}
+chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const i=+b.dataset.i;sel.has(i)?sel.delete(i):sel.add(i);b.setAttribute('aria-pressed',sel.has(i));render()});
+F.forEach(f=>f.addEventListener('input',render));
+document.getElementById('form').addEventListener('submit',e=>e.preventDefault());
+document.getElementById('copy').addEventListener('click',async()=>{const n=document.getElementById('copyNote');
+  try{await navigator.clipboard.writeText(out.textContent);n.textContent='نُسخ الملخص. ألصقه في رسالتك إلينا.'}catch(e){n.textContent='تعذر النسخ تلقائيًا. حدد النص وانسخه يدويًا.'}});
+render();
+
+/* goal route */
+const GO=[
+ {t:'أطلق علامة جديدة',r:[[5,'نرسم الهوية ودليلها'],[4,'نصنع محتوى الإطلاق'],[0,'نفتح الحسابات وندير الحضور'],[6,'نطبع المواد الأولى']]},
+ {t:'أضاعف مبيعاتي أونلاين',r:[[2,'نجهّز متجرًا سريعًا'],[4,'نصنع محتوى يبيع'],[1,'نطلق الحملات ونقيسها'],[3,'نؤتمت المتابعة']]},
+ {t:'أفتتح فرعًا أو محلًا',r:[[6,'نركّب اللوحة والواجهة'],[7,'نجهّز شاشات العرض'],[0,'نعلن الافتتاح'],[1,'نستهدف الحي والمدينة']]},
+ {t:'أشارك في معرض',r:[[8,'نصمم الجناح وننفذه'],[7,'نوفّر الشاشات'],[6,'نطبع المواد والهدايا'],[4,'نغطي الحدث بالمحتوى']]},
+ {t:'أختصر وقت فريقي',r:[[3,'نحدد المهام المتكررة ونؤتمتها'],[2,'نربط الأنظمة ببعضها'],[5,'نبسّط الواجهات']]},
+ {t:'أبني حضورًا في السوشيال',r:[[5,'نوحّد الشكل'],[4,'نصنع المحتوى'],[0,'ننشر ونتفاعل'],[1,'نضاعف الوصول بالإعلان']]}
+];
+const goals=document.getElementById('goals'),path=document.getElementById('path');let gi=-1;
+goals.innerHTML=GO.map((g,i)=>`<button type="button" class="goal" data-g="${i}" aria-pressed="false">${g.t}</button>`).join('');
+function pickGoal(i){gi=i;const g=GO[i];route=g.r.map(x=>x[0]);
+  goals.querySelectorAll('.goal').forEach((b,k)=>b.setAttribute('aria-pressed',k===i));
+  path.classList.remove('on');path.style.setProperty('--n',g.r.length);
+  path.innerHTML='<i class="ln"></i>'+g.r.map(([s,v],k)=>`<button type="button" class="node" data-s="${s}" style="transition-delay:${RM?0:.25+k*.22}s"><small>الخطوة ${AR(k+1)}</small><b>${S[s].t}</b><span>${v}</span></button>`).join('');
+  requestAnimationFrame(()=>requestAnimationFrame(()=>path.classList.add('on')));
+  btns.forEach((b,k)=>b.classList.toggle('rec',route.includes(k)));
+  auto=true;select(route[0],false)}
+goals.addEventListener('click',e=>{const b=e.target.closest('.goal');if(b)pickGoal(+b.dataset.g)});
+path.addEventListener('click',e=>{const b=e.target.closest('.node');if(!b)return;select(+b.dataset.s,true);document.getElementById('services').scrollIntoView({behavior:RM?'auto':'smooth'})});
+pickGoal(0);
+document.getElementById('toBrief').addEventListener('click',()=>{route.forEach(i=>sel.add(i));chips.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',sel.has(+c.dataset.i)));const g=document.getElementById('fGoal');if(!g.value.trim())g.value=GO[gi].t+'.';render();document.getElementById('brief').scrollIntoView({behavior:RM?'auto':'smooth'})});
+}
+</script>
+</body>
+</html>
