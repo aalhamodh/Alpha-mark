@@ -49,7 +49,7 @@ nav .btn{min-height:40px;padding:0 18px}
 .hero{min-height:100svh;display:grid;align-items:end;padding:120px max(5vw,16px) 40px;position:relative;overflow:hidden;cursor:crosshair}
 #field{position:absolute;inset:0;width:100%;height:100%}
 .hero .wrap{position:relative;width:100%;pointer-events:none}
-.hero h1{font-size:clamp(64px,13vw,188px);font-weight:900;line-height:1;letter-spacing:-.01em}
+.hero h1{font-size:clamp(46px,8vw,112px);font-weight:900;line-height:1;letter-spacing:-.01em}
 .hero h1 i{font-style:normal;color:var(--red)}
 .hero p{font:400 clamp(18px,2vw,24px)/1.7 var(--text);color:#d9d5dc;max-width:34ch;margin:20px 0 30px}
 .hero .row{display:flex;flex-wrap:wrap;gap:12px;pointer-events:auto}
@@ -61,7 +61,7 @@ nav .btn{min-height:40px;padding:0 18px}
 /* goal route */
 .route{background:#1f1d27;border-block:1px solid rgba(142,138,147,.18);padding:clamp(36px,5vw,64px) max(5vw,16px)}
 .route .top{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:end;justify-content:space-between;margin-bottom:22px}
-.route h2{font-size:clamp(28px,3.6vw,42px)}
+.route h2{font-size:clamp(24px,3vw,34px)}
 .route .top p{margin:6px 0 0;color:var(--steel);font-size:16px}
 .goals{display:flex;flex-wrap:wrap;gap:8px}
 .goal{min-height:44px;border-radius:999px;border:1px solid rgba(142,138,147,.4);background:none;color:#e6e2e8;padding:0 18px;font:400 15px var(--sans);cursor:pointer;transition:all .2s}
@@ -82,7 +82,7 @@ nav .btn{min-height:40px;padding:0 18px}
 .svcbtn.rec span::after{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--red);margin-inline-start:10px;vertical-align:middle}
 @media(max-width:700px){.path{grid-template-columns:minmax(0,1fr);padding-top:0;padding-inline-start:34px;gap:22px}.path::before{top:0;bottom:0;width:2px;height:auto;inset-inline-start:7px;inset-inline-end:auto}.path .ln{top:0;bottom:0;width:4px;height:auto;inset-inline-start:6px;inset-inline-end:auto;transform:scaleY(0);transform-origin:top}.path.on .ln{transform:scaleY(1)}.node::before{top:4px;inset-inline-start:-34px}}
 /* services */
-.svc h2{font-size:clamp(36px,5vw,56px);max-width:16ch}
+.svc h2{font-size:clamp(28px,3.6vw,42px);max-width:16ch}
 .svc .lead{font:400 19px/1.8 var(--text);color:#cfcbd3;max-width:52ch;margin:16px 0 48px}
 .stagegrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,56px);align-items:start}
 .list{display:flex;flex-direction:column}
@@ -106,14 +106,14 @@ nav .btn{min-height:40px;padding:0 18px}
 .prog i b{display:block;height:100%;width:0;background:var(--red)}
 @media(max-width:860px){.stagegrid{grid-template-columns:minmax(0,1fr)}.stage{position:relative;top:0;order:-1}.list{flex-direction:row;overflow-x:auto;gap:8px;scroll-snap-type:x mandatory;padding-bottom:6px}.grp{display:none}.svcbtn{flex:none;width:auto;border:1px solid rgba(142,138,147,.3);border-radius:999px;padding:8px 16px;scroll-snap-align:start;font-size:15px}.svcbtn[aria-selected=true]{background:var(--ivory);color:var(--ink);padding-inline-start:16px}}
 /* method */
-.statement{font:400 clamp(24px,3.2vw,40px)/1.6 var(--text);max-width:30ch;margin:0 0 clamp(48px,6vw,88px)}
+.statement{font:400 clamp(21px,2.6vw,32px)/1.6 var(--text);max-width:30ch;margin:0 0 clamp(48px,6vw,88px)}
 .statement b{font-weight:400;color:var(--red)}
 .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,40px);position:relative;padding-top:44px}
 .track{position:absolute;top:10px;inset-inline:0;height:4px;background:#e7e3de}
 .track b{position:absolute;inset:0;background:linear-gradient(270deg,#7d1c2a,var(--red));transform-origin:right;transform:scaleX(var(--p,0))}
 .step{position:relative}
 .step::before{content:"";position:absolute;top:-42px;inset-inline-start:0;width:20px;height:20px;border-radius:50%;background:var(--ivory);border:4px solid var(--red)}
-.step h3{font-size:clamp(26px,3vw,36px);margin-bottom:10px}
+.step h3{font-size:clamp(22px,2.4vw,28px);margin-bottom:10px}
 .step p{margin:0;color:var(--graph)}
 .values{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:clamp(48px,6vw,80px)}
 .values div{background:var(--ink);color:var(--ivory);border-radius:22px;padding:26px 24px;min-height:150px;display:flex;flex-direction:column;justify-content:space-between}
@@ -122,7 +122,7 @@ nav .btn{min-height:40px;padding:0 18px}
 @media(max-width:700px){.steps,.values,.heroband{grid-template-columns:minmax(0,1fr)}.steps{padding-top:0;padding-inline-start:40px}.track{top:0;bottom:0;width:4px;height:auto;inset-inline-start:8px;inset-inline-end:auto}.track b{transform:scaleY(var(--p,0));transform-origin:top}.step{margin-bottom:28px}.step::before{top:4px;inset-inline-start:-40px}}
 /* brief */
 .brief{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(24px,4vw,56px)}
-.brief h2{font-size:clamp(36px,5vw,56px);margin-bottom:14px}
+.brief h2{font-size:clamp(28px,3.6vw,42px);margin-bottom:14px}
 .brief .lead{color:var(--graph);margin:0 0 28px;font:400 19px/1.8 var(--text)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
 .chip{min-height:44px;border-radius:999px;border:1px solid #cfcac4;background:#fff;color:var(--ink);padding:0 16px;font:400 15px var(--sans);cursor:pointer;transition:all .2s}
@@ -140,12 +140,18 @@ textarea{min-height:110px;resize:vertical}
 @media(max-width:860px){.brief{grid-template-columns:minmax(0,1fr)}.sheet{position:relative;top:0}}
 @media(max-width:480px){.two{grid-template-columns:minmax(0,1fr)}}
 /* footer */
-footer{padding:60px max(5vw,16px) 34px}
+footer{padding:72px max(5vw,16px) 34px;border-top:1px solid rgba(142,138,147,.18)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:28px;justify-content:space-between;align-items:end}
 footer img{height:72px;width:auto}
 footer p{margin:0;color:var(--steel);font-size:14px}
-footer .big{font:700 clamp(28px,4vw,46px)/1.2 var(--disp);color:var(--ivory)}
+footer .big{font:700 clamp(24px,3vw,34px)/1.25 var(--disp);color:var(--ivory)}
 footer .big i{font-style:normal;color:var(--red)}
+.origin{margin-top:40px;text-align:center}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.origin p{font:400 clamp(17px,1.8vw,21px)/1.5 var(--text);color:#e6e2e8}
+.pin{display:inline-block;width:.32em;height:.32em;margin-inline-start:.12em;vertical-align:baseline;border-radius:50%;background:var(--red);box-shadow:0 0 0 0 rgba(214,54,73,.6);animation:pin 2.4s infinite}
+@keyframes pin{70%{box-shadow:0 0 0 14px rgba(214,54,73,0)}100%{box-shadow:0 0 0 0 rgba(214,54,73,0)}}
+@media(prefers-reduced-motion:reduce){.pin{animation:none}}
 .reveal{opacity:0;transform:translateY(26px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
 .reveal.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.path .ln,.node{transition:none}.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
@@ -158,7 +164,7 @@ footer .big i{font-style:normal;color:var(--red)}
     <a href="#services">الخدمات</a>
     <a href="#method">منهجنا</a>
     <a href="#brief">ابدأ مشروعك</a>
-    <a class="btn solid" href="#brief">اطلب عرضًا</a>
+    <a class="btn solid" href="#brief">اطلب عرضاً</a>
   </nav>
 </header>
 
@@ -167,7 +173,7 @@ footer .big i{font-style:normal;color:var(--red)}
   <div class="hint" aria-live="polite"><span class="n" id="count">١</span><span id="hintText">انقر في أي مكان.<br>نقرة واحدة، أثر يتضاعف.</span></div>
   <div class="wrap">
     <h1>مضاعفة<br>الأثر<i>.</i></h1>
-    <p>ألفا مارك إيجنسي للدعاية والإعلان: نبني العلامات، ونصنع المحتوى، ونقيس النتائج.</p>
+    <p>ألفا مارك إيجنسي: نبني العلامات، ونصنع المحتوى، ونقيس النتائج.</p>
     <div class="row">
       <a class="btn solid" href="#services">استكشف خدماتنا</a>
       <a class="btn" href="#brief">ابدأ مشروعك</a>
@@ -209,7 +215,7 @@ footer .big i{font-style:normal;color:var(--red)}
       <div class="track"><b></b></div>
       <div class="step reveal"><h3>نبني العلامة</h3><p>نحدد ما تقوله العلامة ولمن، ثم نرسم هويتها وصوتها ونقاط ظهورها.</p></div>
       <div class="step reveal"><h3>نصنع المحتوى</h3><p>نكتب ونصمم ونصوّر وننفذ، على الشاشة وفي المطبوعة وفي المعرض.</p></div>
-      <div class="step reveal"><h3>نقيس النتائج</h3><p>نتابع الأرقام أسبوعًا بأسبوع، ونعدّل حتى يتضاعف الأثر.</p></div>
+      <div class="step reveal"><h3>نقيس النتائج</h3><p>نتابع الأرقام أسبوعاً بأسبوع، ونعدّل حتى يتضاعف الأثر.</p></div>
     </div>
     <div class="values">
       <div class="reveal"><h4>الإتقان</h4><p>تفاصيل محسوبة في كل تصميم وسطر.</p></div>
@@ -224,7 +230,7 @@ footer .big i{font-style:normal;color:var(--red)}
     <form id="form" novalidate>
       <div class="ribbon" style="margin-bottom:56px"></div>
       <h2>ابدأ مشروعك.</h2>
-      <p class="lead">اختر ما تحتاجه، واكتب هدفك في سطرين. نجهّز لك ملخص طلب جاهزًا للإرسال.</p>
+      <p class="lead">اختر ما تحتاجه، واكتب هدفك في سطرين. نجهّز لك ملخص طلب جاهزاً للإرسال.</p>
       <label id="lblS">الخدمات المطلوبة</label>
       <div class="chips" id="chips" role="group" aria-labelledby="lblS"></div>
       <div class="two">
@@ -249,11 +255,11 @@ footer .big i{font-style:normal;color:var(--red)}
 </section>
 
 <footer>
-  <div class="ribbon" style="margin-bottom:56px"></div>
   <div class="wrap">
-    <div><img src="logo.png" alt="ألفا مارك إيجنسي، مضاعفة الأثر"><p style="margin-top:14px">ألفا مارك إيجنسي للدعاية والإعلان</p></div>
-    <div style="text-align:end"><p class="big">علامة واضحة،<br><i>وأثر مضاعف.</i></p><p style="margin-top:12px">© ٢٠٢٦ ألفا مارك إيجنسي</p></div>
+    <div><img src="logo.png" alt="ألفا مارك إيجنسي، مضاعفة الأثر"><p style="margin-top:14px">ألفا مارك إيجنسي</p></div>
+    <div style="text-align:end"><p class="big">علامة واضحة،<br><i>وأثر مضاعف.</i></p><p style="margin-top:12px">© ٢٠١١ ألفا مارك إيجنسي</p></div>
   </div>
+  <div class="wrap origin"><p>نشأنا في مكة، ونصنع أثراً يصل أبعد<span class="pin" aria-hidden="true"></span><span class="sr">.</span></p></div>
 </footer>
 
 <script>
@@ -263,9 +269,9 @@ const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const RED=[214,54,73],STEEL=[142,138,147],IV=[250,248,245];
 
 const S=[
- {g:'على الشاشة',t:'إدارة منصات وسائل التواصل الاجتماعي',d:'نخطط وننشر ونتفاعل مع جمهورك يوميًا، ونقيس ما يتحرك فعلًا.',i:['خطة محتوى شهرية','إدارة المجتمع والردود','تقارير أداء شهرية','سناب شات، إكس، إنستغرام، تيك توك'],shape:'social'},
+ {g:'على الشاشة',t:'إدارة منصات وسائل التواصل الاجتماعي',d:'نخطط وننشر ونتفاعل مع جمهورك يومياً، ونقيس ما يتحرك فعلاً.',i:['خطة محتوى شهرية','إدارة المجتمع والردود','تقارير أداء شهرية','سناب شات، إكس، إنستغرام، تيك توك'],shape:'social'},
  {g:'على الشاشة',t:'إدارة الحملات الإعلانية',d:'نصمم حملتك ونقيس نتائجها. كل ريال في الميزانية له سبب.',i:['استهداف وتوزيع الميزانية','اختبار نسخ الإعلانات','لوحة نتائج أسبوعية','تحسين تكلفة الاكتساب'],shape:'ads'},
- {g:'على الشاشة',t:'التطوير والبرمجة',d:'مواقع ومتاجر وتطبيقات سريعة، تخدم هدفًا واحدًا: أن يتحول الزائر إلى عميل.',i:['مواقع تعريفية ومتاجر','تطبيقات ويب وجوال','ربط الأنظمة وبوابات الدفع','استضافة وصيانة'],shape:'code'},
+ {g:'على الشاشة',t:'التطوير والبرمجة',d:'مواقع ومتاجر وتطبيقات سريعة، تخدم هدفاً واحداً: أن يتحول الزائر إلى عميل.',i:['مواقع تعريفية ومتاجر','تطبيقات ويب وجوال','ربط الأنظمة وبوابات الدفع','استضافة وصيانة'],shape:'code'},
  {g:'على الشاشة',t:'الأتمتة والذكاء الاصطناعي',d:'نختصر العمل المتكرر، ونحوّل بياناتك إلى قرارات أسرع.',i:['مساعد محادثة لخدمة العملاء','أتمتة التسويق والمبيعات','تقارير آلية','ربط الأدوات ببعضها'],shape:'ai'},
  {g:'في الهوية والمحتوى',t:'صناعة المحتوى',d:'نكتب ونصوّر ونحرر محتوى يُفهم من أول نظرة، ويُتذكر بعدها.',i:['كتابة إبداعية ونصوص إعلانية','تصوير فوتوغرافي وفيديو','موشن جرافيك ومونتاج','محتوى المؤثرين'],shape:'play'},
  {g:'في الهوية والمحتوى',t:'التصميم وإدارة الواجهات',d:'هويات بصرية وواجهات استخدام متسقة في كل نقطة يلتقي فيها جمهورك بعلامتك.',i:['الهوية البصرية ودليلها','تصميم واجهات وتجربة المستخدم','أنظمة تصميم','إدارة الواجهات وتحديثها'],shape:'ui'},
@@ -417,17 +423,17 @@ chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)retur
 F.forEach(f=>f.addEventListener('input',render));
 document.getElementById('form').addEventListener('submit',e=>e.preventDefault());
 document.getElementById('copy').addEventListener('click',async()=>{const n=document.getElementById('copyNote');
-  try{await navigator.clipboard.writeText(out.textContent);n.textContent='نُسخ الملخص. ألصقه في رسالتك إلينا.'}catch(e){n.textContent='تعذر النسخ تلقائيًا. حدد النص وانسخه يدويًا.'}});
+  try{await navigator.clipboard.writeText(out.textContent);n.textContent='نُسخ الملخص. ألصقه في رسالتك إلينا.'}catch(e){n.textContent='تعذر النسخ تلقائياً. حدد النص وانسخه يدوياً.'}});
 render();
 
 /* goal route */
 const GO=[
  {t:'أطلق علامة جديدة',r:[[5,'نرسم الهوية ودليلها'],[4,'نصنع محتوى الإطلاق'],[0,'نفتح الحسابات وندير الحضور'],[6,'نطبع المواد الأولى']]},
- {t:'أضاعف مبيعاتي أونلاين',r:[[2,'نجهّز متجرًا سريعًا'],[4,'نصنع محتوى يبيع'],[1,'نطلق الحملات ونقيسها'],[3,'نؤتمت المتابعة']]},
- {t:'أفتتح فرعًا أو محلًا',r:[[6,'نركّب اللوحة والواجهة'],[7,'نجهّز شاشات العرض'],[0,'نعلن الافتتاح'],[1,'نستهدف الحي والمدينة']]},
+ {t:'أضاعف مبيعاتي أونلاين',r:[[2,'نجهّز متجراً سريعاً'],[4,'نصنع محتوى يبيع'],[1,'نطلق الحملات ونقيسها'],[3,'نؤتمت المتابعة']]},
+ {t:'أفتتح فرعاً أو محلاً',r:[[6,'نركّب اللوحة والواجهة'],[7,'نجهّز شاشات العرض'],[0,'نعلن الافتتاح'],[1,'نستهدف الحي والمدينة']]},
  {t:'أشارك في معرض',r:[[8,'نصمم الجناح وننفذه'],[7,'نوفّر الشاشات'],[6,'نطبع المواد والهدايا'],[4,'نغطي الحدث بالمحتوى']]},
  {t:'أختصر وقت فريقي',r:[[3,'نحدد المهام المتكررة ونؤتمتها'],[2,'نربط الأنظمة ببعضها'],[5,'نبسّط الواجهات']]},
- {t:'أبني حضورًا في السوشيال',r:[[5,'نوحّد الشكل'],[4,'نصنع المحتوى'],[0,'ننشر ونتفاعل'],[1,'نضاعف الوصول بالإعلان']]}
+ {t:'أبني حضوراً في السوشيال',r:[[5,'نوحّد الشكل'],[4,'نصنع المحتوى'],[0,'ننشر ونتفاعل'],[1,'نضاعف الوصول بالإعلان']]}
 ];
 const goals=document.getElementById('goals'),path=document.getElementById('path');let gi=-1;
 goals.innerHTML=GO.map((g,i)=>`<button type="button" class="goal" data-g="${i}" aria-pressed="false">${g.t}</button>`).join('');
