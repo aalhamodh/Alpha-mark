@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ألفا مارك إيجنسي — مضاعفة الأثر</title>
+<meta name="claude:search" content="موقع تفاعلي مقترح لوكالة ألفا مارك إيجنسي، بخلفية داكنة ونقاط متحركة تتضاعف عند النقر. يعرض تسع خدمات تتشكل فيها النقاط على هيئة كل خدمة، مع مسار يبدأ من هدف الزائر، وشعارات العملاء تتكوّن من نقاط، ومعرض أعمال بصور المنتجات، ومنهج العمل ونموذج لبناء طلب مشروع ونسخه. يشبه صفحة هبوط لوكالة إبداعية.">
 <style>
 /* VOICE: واثق، قصير الجمل، بلا مبالغة: «نصمم حملتك ونقيس نتائجها».
    IDEA: الأثر نقطة. نقرة واحدة تصنع موجة، والموجة تتضاعف، كما يتضاعف أثر العلامة.
@@ -140,14 +141,19 @@ nav .btn{min-height:40px;padding:0 18px}
 .whead{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:end;justify-content:space-between;margin-bottom:10px}
 .draft{font-size:14px;color:var(--steel);margin:0 0 30px}
 .wgrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
-.wc{background:#1f1d27;border:1px solid rgba(142,138,147,.18);border-radius:16px;overflow:hidden;cursor:pointer;text-align:start;color:inherit;font:inherit;padding:0;transition:transform .35s,border-color .35s}
-.wc:hover{transform:translateY(-4px);border-color:var(--red)}
+.wc{position:relative;background:#1f1d27;border:1px solid rgba(142,138,147,.18);border-radius:16px;overflow:hidden;cursor:pointer;text-align:start;color:inherit;font:inherit;padding:0;transition:transform .45s cubic-bezier(.2,.7,.2,1),border-color .35s,box-shadow .45s;z-index:0}
+.wc:hover,.wc:focus-visible{transform:scale(1.14);border-color:var(--red);box-shadow:0 24px 60px rgba(0,0,0,.55);z-index:2}
+.wim{display:block;aspect-ratio:1/1;overflow:hidden;background:#24212c}
+.wim img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.wc:hover .wim img{transform:scale(1.08)}
 .wc[hidden]{display:none}
-.wc canvas{display:block;width:100%;aspect-ratio:1/1;background:#24212c}
 .wc div{padding:12px 14px 16px}
 .wc small{color:var(--red);font-size:13px;font-weight:500}
 .wc h3{font:700 17px/1.35 var(--disp);margin:0 0 2px}
-.wc p{margin:0;color:var(--steel);font-size:13px}
+.wc p{margin:6px 0 0;color:#bdb9c2;font-size:13px;line-height:1.6}
+.wbox img{display:block;width:100%;border-radius:16px;margin:8px 0 18px}
+.wbox small{color:var(--red);font-weight:500}
+.wbox p{margin:0;color:var(--graph)}
 .wdlg{position:fixed;inset:0;z-index:40;background:rgba(10,9,14,.72);display:grid;place-items:center;padding:16px}
 .wdlg[hidden]{display:none}
 .wbox{position:relative;background:var(--ivory);color:var(--ink);border-radius:26px;max-width:640px;width:100%;max-height:90vh;overflow:auto;padding:clamp(24px,4vw,40px)}
@@ -262,7 +268,7 @@ footer .big i{font-style:normal;color:var(--red)}
   <div class="wrap">
     <div class="kicker reveal"><b>•</b> أعمالنا</div>
     <div class="whead"><h2 class="ch reveal">أعمال تُقاس بأثرها.</h2></div>
-    <p class="draft">بطاقات تجريبية: تُستبدل بالمشاريع الفعلية وصورها ونتائجها.</p>
+    <p class="draft">نماذج من منتجات نصممها ونطبعها ونورّدها بهوية ألفا مارك إيجنسي.</p>
     <div class="wgrid" id="wgrid"></div>
   </div>
   <div class="wdlg" id="wdlg" hidden><div class="wbox" role="dialog" aria-modal="true" aria-labelledby="wdT"><button class="wx" type="button" id="wx" aria-label="إغلاق">×</button><div id="wdBody"></div></div></div>
@@ -533,18 +539,20 @@ const lgIO=new IntersectionObserver(es=>es.forEach((e,i)=>{if(e.isIntersecting){
 logos.querySelectorAll('.lg').forEach(t=>lgIO.observe(t));
 
 /* works (placeholders) */
-const WK=[6,1,2,5,4,3];
+const WK=[
+ {f:'corniche-billboard',k:'لوحة إعلانية خارجية',t:'لوحة الكورنيش',d:'إضاءة خلفية متساوية تُبقي الألوان واضحة ليلاً ونهاراً، وإطار معدني متين يتحمّل حرارة الساحل ورطوبته.'},
+ {f:'alula-totem',k:'لوحة مدخل (توتم)',t:'مدخل في العُلا',d:'هيكل معدني بتشطيب أسود مطفي، وشعار بارز يُقرأ من بعيد وينسجم مع طبيعة المكان.'},
+ {f:'brand-book-box',k:'صندوق دليل الهوية',t:'دليل العلامة',d:'صندوق صلب بغلاف منقوش يضم دليل العلامة وإرشاداتها في مجلدين، بطباعة دقيقة تحافظ على درجة الأحمر كما هي.'},
+ {f:'annual-binders',k:'مجلدات أرشيف',t:'المجلدات السنوية',d:'تجليد متين بألوان الهوية، ولكل سنة لونها، فيصل فريقك إلى الملف المطلوب من أول نظرة.'},
+ {f:'embroidered-cap',k:'قبعة مطرزة',t:'قبعة الفريق',d:'تطريز بارز بخيط كثيف يحافظ على حدّة الشعار وتفاصيله بعد الاستخدام والغسيل.'},
+ {f:'tote-bag',k:'حقيبة قماشية',t:'حقيبة يومية',d:'قماش سميك وطباعة ثابتة بلونين، تحمل الشعار في الاستخدام اليومي دون أن يبهت.'}
+];
 const wgrid=document.getElementById('wgrid');
-wgrid.innerHTML=WK.map((si,i)=>`<button type="button" class="wc" data-i="${i}" ><canvas data-s="${S[si].shape}" aria-hidden="true"></canvas><div><h3>اسم المشروع ${AR(i+1)}</h3><p>اسم العميل · السنة</p></div></button>`).join('');
-const drawCover=c=>{const W=c.clientWidth,H=c.clientHeight;if(!W)return;const d=Math.min(devicePixelRatio||1,2);c.width=W*d;c.height=H*d;const x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);
-  const pts=targets[c.dataset.s],sz=H*.78,x0=(W-sz)/2,y0=(H-sz)/2;
-  for(const [u,v,r] of pts){x.fillStyle=r?'#D63649':'rgba(250,248,245,.85)';x.beginPath();x.arc(x0+u*sz,y0+v*sz,Math.max(1.2,sz/200),0,6.283);x.fill()}};
-const covRO=new ResizeObserver(es=>es.forEach(e=>drawCover(e.target)));
-wgrid.querySelectorAll('canvas').forEach(c=>covRO.observe(c));
+wgrid.innerHTML=WK.map((w,i)=>`<button type="button" class="wc" data-i="${i}"><span class="wim"><img src="works/${w.f}.jpg" alt="${w.k}: ${w.t}" loading="lazy"></span><div><small>${w.k}</small><h3>${w.t}</h3><p>${w.d}</p></div></button>`).join('');
 const dlg=document.getElementById('wdlg'),wb=document.getElementById('wdBody');let lastWc=null;
 const closeW=()=>{dlg.hidden=true;lastWc&&lastWc.focus()};
-wgrid.addEventListener('click',e=>{const c=e.target.closest('.wc');if(!c)return;lastWc=c;const si=WK[+c.dataset.i];
-  wb.innerHTML=`<h3 id="wdT">اسم المشروع ${AR(+c.dataset.i+1)}</h3><dl><dt>العميل</dt><dd>يُضاف لاحقاً</dd><dt>التحدي</dt><dd>ما المشكلة التي جاء بها العميل؟ يُضاف لاحقاً</dd><dt>الحل</dt><dd>ما الذي صممناه ونفذناه؟ يُضاف لاحقاً</dd><dt>النتيجة</dt><dd>رقم واحد واضح يقيس الأثر. يُضاف لاحقاً</dd><dt>الصور</dt><dd>صور المشروع أو الفيديو. تُضاف لاحقاً</dd></dl>`;
+wgrid.addEventListener('click',e=>{const c=e.target.closest('.wc');if(!c)return;lastWc=c;const w=WK[+c.dataset.i];
+  wb.innerHTML=`<small>${w.k}</small><h3 id="wdT">${w.t}</h3><img src="works/${w.f}.jpg" alt="${w.k}: ${w.t}"><p>${w.d}</p>`;
   dlg.hidden=false;document.getElementById('wx').focus()});
 document.getElementById('wx').addEventListener('click',closeW);
 dlg.addEventListener('click',e=>{if(e.target===dlg)closeW()});
