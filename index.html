@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ألفا مارك إيجنسي — مضاعفة الأثر</title>
-<meta name="claude:search" content="موقع تفاعلي مقترح لوكالة ألفا مارك إيجنسي، بخلفية داكنة ونقاط متحركة تتضاعف عند النقر. يعرض تسع خدمات تتشكل فيها النقاط على هيئة كل خدمة، مع مسار يبدأ من هدف الزائر، وشعارات العملاء تتكوّن من نقاط، ومعرض أعمال بصور المنتجات، ومنهج العمل ونموذج لبناء طلب مشروع ونسخه. يشبه صفحة هبوط لوكالة إبداعية.">
 <style>
 /* VOICE: واثق، قصير الجمل، بلا مبالغة: «نصمم حملتك ونقيس نتائجها».
    IDEA: الأثر نقطة. نقرة واحدة تصنع موجة، والموجة تتضاعف، كما يتضاعف أثر العلامة.
@@ -219,30 +218,30 @@ footer .big i{font-style:normal;color:var(--red)}
   <canvas id="field" aria-hidden="true"></canvas>
   <div class="hint" aria-live="polite"><span class="n" id="count">١</span><span id="hintText">انقر في أي مكان.<br>نقرة واحدة، أثر يتضاعف.</span></div>
   <div class="wrap">
-    <h1>مضاعفة<br>الأثر<i>.</i></h1>
-    <p>ألفا مارك إيجنسي: نبني العلامات، ونصنع المحتوى، ونقيس النتائج.</p>
+    <h1><span data-c="hero.t1">مضاعفة</span><br><span data-c="hero.t2">الأثر</span><i>.</i></h1>
+    <p data-c="hero.lead">ألفا مارك إيجنسي: نبني العلامات، ونصنع المحتوى، ونقيس النتائج.</p>
     <div class="row">
-      <a class="btn solid" href="#services">استكشف خدماتنا</a>
-      <a class="btn" href="#brief">ابدأ مشروعك</a>
+      <a class="btn solid" href="#services" data-c="hero.cta1">استكشف خدماتنا</a>
+      <a class="btn" href="#brief" data-c="hero.cta2">ابدأ مشروعك</a>
     </div>
-    <div class="heroband"><span>على الشاشة: منصات، حملات، مواقع وتطبيقات، ذكاء اصطناعي</span><span>في الهوية: محتوى، تصوير، هوية بصرية</span><span>في المكان: مطبوعات، شاشات، أجنحة معارض</span></div>
+    <div class="heroband"><span data-c="hero.band1">على الشاشة: منصات، حملات، مواقع وتطبيقات، ذكاء اصطناعي</span><span data-c="hero.band2">في الهوية: محتوى، تصوير، هوية بصرية</span><span data-c="hero.band3">في المكان: مطبوعات، شاشات، أجنحة معارض</span></div>
   </div>
 </section>
 
 <section class="route" id="route" aria-label="ابدأ من هدفك">
   <div class="wrap">
-    <div class="top"><div><h2>ابدأ من هدفك، لا من الخدمة.</h2><p>اختر ما تريد تحقيقه، ونرسم لك الطريق بالخدمات المناسبة وترتيبها.</p></div></div>
+    <div class="top"><div><h2 data-c="route.title">ابدأ من هدفك، لا من الخدمة.</h2><p data-c="route.lead">اختر ما تريد تحقيقه، ونرسم لك الطريق بالخدمات المناسبة وترتيبها.</p></div></div>
     <div class="goals" id="goals" role="group" aria-label="الأهداف"></div>
     <div class="path" id="path"><i class="ln"></i></div>
-    <div class="act"><button class="btn solid" type="button" id="toBrief">أضف هذا المسار إلى طلبك</button><span>الخدمات المقترحة معلّمة بنقطة حمراء في القائمة أدناه.</span></div>
+    <div class="act"><button class="btn solid" type="button" id="toBrief" data-c="route.cta">أضف هذا المسار إلى طلبك</button><span data-c="route.note">الخدمات المقترحة معلّمة بنقطة حمراء في القائمة أدناه.</span></div>
   </div>
 </section>
 
 <section class="band svc" id="services">
   <div class="wrap">
-    <div class="kicker reveal"><b>٧</b> خدمات، معيار واحد</div>
-    <h2 class="reveal">كل خدمة نقطة بداية لأثر أكبر.</h2>
-    <p class="lead reveal">اختر خدمة، وشاهد النقاط تتجمع على هيئتها. نعمل مع العلامة من لحظة تأسيسها حتى حضورها في الشارع والشاشة.</p>
+    <div class="kicker reveal"><b id="svcN">٧</b> <span data-c="svc.kicker">خدمات، معيار واحد</span></div>
+    <h2 class="reveal" data-c="svc.title">كل خدمة نقطة بداية لأثر أكبر.</h2>
+    <p class="lead reveal" data-c="svc.lead">اختر خدمة، وشاهد النقاط تتجمع على هيئتها. نعمل مع العلامة من لحظة تأسيسها حتى حضورها في الشارع والشاشة.</p>
     <div class="stagegrid">
       <div class="list" role="tablist" aria-label="الخدمات" id="list"></div>
       <div class="stage reveal">
@@ -251,15 +250,15 @@ footer .big i{font-style:normal;color:var(--red)}
         <div class="detail" role="tabpanel" id="detail" aria-live="polite"></div>
       </div>
     </div>
-    <div class="secure reveal"><span class="shield" aria-hidden="true"></span><p><b>الأمان مدمج في كل ما نبنيه.</b> نطوّر المواقع والتطبيقات بممارسات آمنة، ونحمي حسابات منصاتك وصلاحيات الوصول إليها.</p></div>
+    <div class="secure reveal"><span class="shield" aria-hidden="true"></span><p><b data-c="svc.secureB">الأمان مدمج في كل ما نبنيه.</b> <span data-c="svc.secure">نطوّر المواقع والتطبيقات بممارسات آمنة، ونحمي حسابات منصاتك وصلاحيات الوصول إليها.</span></p></div>
   </div>
 </section>
 
 <section class="band ivory" id="clients">
   <div class="wrap">
     <div class="kicker reveal"><b>•</b> عملاؤنا</div>
-    <h2 class="ch reveal">جهات وثقت بنا، من مكة إلى جدة.</h2>
-    <p class="clead reveal">كل شعار هنا يتكوّن من نقاط، لأن كل علاقة بدأت بأثر صغير.</p>
+    <h2 class="ch reveal" data-c="clients.title">جهات وثقت بنا، من مكة إلى جدة.</h2>
+    <p class="clead reveal" data-c="clients.lead">كل شعار هنا يتكوّن من نقاط، لأن كل علاقة بدأت بأثر صغير.</p>
     <div class="logos" id="logos"></div>
   </div>
 </section>
@@ -267,8 +266,8 @@ footer .big i{font-style:normal;color:var(--red)}
 <section class="band" id="works">
   <div class="wrap">
     <div class="kicker reveal"><b>•</b> أعمالنا</div>
-    <div class="whead"><h2 class="ch reveal">أعمال تُقاس بأثرها.</h2></div>
-    <p class="draft">نماذج من منتجات نصممها ونطبعها ونورّدها بهوية ألفا مارك إيجنسي.</p>
+    <div class="whead"><h2 class="ch reveal" data-c="works.title">أعمال تُقاس بأثرها.</h2></div>
+    <p class="draft" data-c="works.lead">نماذج من منتجات نصممها ونطبعها ونورّدها بهوية ألفا مارك إيجنسي.</p>
     <div class="wgrid" id="wgrid"></div>
   </div>
   <div class="wdlg" id="wdlg" hidden><div class="wbox" role="dialog" aria-modal="true" aria-labelledby="wdT"><button class="wx" type="button" id="wx" aria-label="إغلاق">×</button><div id="wdBody"></div></div></div>
@@ -277,26 +276,20 @@ footer .big i{font-style:normal;color:var(--red)}
 <section class="band ivory" id="method">
   <div class="wrap">
     <div class="kicker reveal"><b>•</b> منهجنا</div>
-    <p class="statement reveal">ألفا مارك إيجنسي تؤمن أن الفكرة الجيدة <b>تُقاس بأثرها</b>. نلتزم بمعيار واحد: أن يتضاعف أثر عملائنا.</p>
+    <p class="statement reveal"><span data-c="method.s1">ألفا مارك إيجنسي تؤمن أن الفكرة الجيدة</span> <b data-c="method.sEm">تُقاس بأثرها</b><span data-c="method.s2">. نلتزم بمعيار واحد: أن يتضاعف أثر عملائنا.</span></p>
     <div class="steps" id="steps">
       <div class="track"><b></b></div>
-      <div class="step reveal"><h3>نبني العلامة</h3><p>نحدد ما تقوله العلامة ولمن، ثم نرسم هويتها وصوتها ونقاط ظهورها.</p></div>
-      <div class="step reveal"><h3>نصنع المحتوى</h3><p>نكتب ونصمم ونصوّر وننفذ، على الشاشة وفي المطبوعة وفي المعرض.</p></div>
-      <div class="step reveal"><h3>نقيس النتائج</h3><p>نتابع الأرقام أسبوعاً بأسبوع، ونعدّل حتى يتضاعف الأثر.</p></div>
+      <div id="stepsList" style="display:contents"></div>
     </div>
-    <div class="values">
-      <div class="reveal"><h4>الإتقان</h4><p>تفاصيل محسوبة في كل تصميم وسطر.</p></div>
-      <div class="reveal"><h4>الوضوح</h4><p>رسالة مباشرة يفهمها الجمهور من أول نظرة.</p></div>
-      <div class="reveal"><h4>الأثر</h4><p>نتائج تُقاس بالأرقام، لا بالانطباعات.</p></div>
-    </div>
+    <div class="values" id="valuesList"></div>
   </div>
 </section>
 
 <section class="band ivory" id="brief" style="padding-top:0">
   <div class="wrap brief">
     <form id="form" novalidate>
-      <h2>ابدأ مشروعك.</h2>
-      <p class="lead">اختر ما تحتاجه، واكتب هدفك في سطرين. نجهّز لك ملخص طلب جاهزاً للإرسال.</p>
+      <h2 data-c="brief.title">ابدأ مشروعك.</h2>
+      <p class="lead" data-c="brief.lead">اختر ما تحتاجه، واكتب هدفك في سطرين. نجهّز لك ملخص طلب جاهزاً للإرسال.</p>
       <label id="lblS">الخدمات المطلوبة</label>
       <div class="chips" id="chips" role="group" aria-labelledby="lblS"></div>
       <div class="two">
@@ -307,6 +300,8 @@ footer .big i{font-style:normal;color:var(--red)}
         <div><label for="fTime">موعد الإطلاق</label><select id="fTime"><option>خلال شهر</option><option selected>خلال ٣ أشهر</option><option>خلال ٦ أشهر</option><option>لم يتحدد بعد</option></select></div>
         <div><label for="fCity">المدينة</label><input id="fCity" placeholder="مثال: الرياض"></div>
       </div>
+      <label for="fContact">الجوال أو البريد</label><input id="fContact" autocomplete="email" placeholder="مثال: 05xxxxxxxx">
+      <input id="fSite" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
       <label for="fGoal">الهدف</label>
       <textarea id="fGoal" placeholder="مثال: نريد مضاعفة الطلبات عبر المتجر قبل موسم رمضان."></textarea>
     </form>
@@ -314,35 +309,35 @@ footer .big i{font-style:normal;color:var(--red)}
       <img src="logo.png" alt="">
       <div class="ribbon"></div>
       <pre id="out"></pre>
-      <button class="btn solid" type="button" id="copy">نسخ الملخص</button>
-      <p class="note" id="copyNote">بيانات التواصل الرسمية تُضاف هنا عند الإطلاق.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:10px"><button class="btn solid" type="button" id="send" hidden>إرسال الطلب</button><button class="btn solid" type="button" id="copy">نسخ الملخص</button></div>
+      <p class="note" id="copyNote" data-c="brief.note">بيانات التواصل الرسمية تُضاف هنا عند الإطلاق.</p>
     </aside>
   </div>
 </section>
 
 <footer>
   <div class="wrap">
-    <div><img src="logo.png" alt="ألفا مارك إيجنسي، مضاعفة الأثر"><p style="margin-top:14px">ألفا مارك إيجنسي</p></div>
-    <div style="text-align:end"><p class="big">علامة واضحة،<br><i>وأثر مضاعف.</i></p><p style="margin-top:12px">© ٢٠١١ ألفا مارك إيجنسي</p></div>
+    <div><img src="logo.png" alt="ألفا مارك إيجنسي، مضاعفة الأثر"><p style="margin-top:14px" data-c="footer.name">ألفا مارك إيجنسي</p></div>
+    <div style="text-align:end"><p class="big"><span data-c="footer.l1">علامة واضحة،</span><br><i data-c="footer.l2">وأثر مضاعف.</i></p><p style="margin-top:12px" data-c="footer.copy">© ٢٠١١ ألفا مارك إيجنسي</p></div>
   </div>
-  <div class="wrap origin"><p>نشأنا في مكة، ونصنع أثراً يصل أبعد<span class="pin" aria-hidden="true"></span><span class="sr">.</span></p></div>
+  <div class="wrap origin"><p><span data-c="footer.origin">نشأنا في مكة، ونصنع أثراً يصل أبعد</span><span class="pin" aria-hidden="true"></span><span class="sr">.</span></p></div>
 </footer>
 
+<script src="config.js"></script>
+<script src="content.js"></script>
 <script>
-{
+function AMboot(RAW){
 const AR=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const RED=[214,54,73],STEEL=[142,138,147],IV=[250,248,245];
 
-const S=[
- {g:'على الشاشة',t:'إدارة منصات وسائل التواصل الاجتماعي',d:'نخطط وننشر ونتفاعل مع جمهورك يومياً، ونقيس ما يتحرك فعلاً، ونحمي حساباتك من الاختراق.',i:['خطة محتوى شهرية','إدارة المجتمع والردود','تقارير أداء شهرية','حماية الحسابات وصلاحيات الوصول'],shape:'social'},
- {g:'على الشاشة',t:'إدارة الحملات الإعلانية',d:'نصمم حملتك ونقيس نتائجها. كل ريال في الميزانية له سبب.',i:['استهداف وتوزيع الميزانية','اختبار نسخ الإعلانات','لوحة نتائج أسبوعية','تحسين تكلفة الاكتساب'],shape:'ads'},
- {g:'على الشاشة',t:'المواقع والتطبيقات',d:'نصمم الواجهة ونبنيها: مواقع ومتاجر وتطبيقات سريعة وآمنة، تخدم هدفاً واحداً: أن يتحول الزائر إلى عميل.',i:['تصميم الواجهات وتجربة المستخدم','مواقع ومتاجر إلكترونية','تطبيقات ويب وجوال','تطوير آمن وحماية البيانات','استضافة وصيانة'],shape:'ui'},
- {g:'على الشاشة',t:'الأتمتة والذكاء الاصطناعي',d:'نختصر العمل المتكرر، ونحوّل بياناتك إلى قرارات أسرع.',i:['مساعد محادثة لخدمة العملاء','أتمتة التسويق والمبيعات','تقارير آلية','ربط الأدوات ببعضها'],shape:'ai'},
- {g:'في الهوية والمحتوى',t:'صناعة المحتوى',d:'نكتب ونصوّر ونصمم محتوى يُفهم من أول نظرة، ويُتذكر بعدها.',i:['الهوية البصرية ودليلها','كتابة إبداعية ونصوص إعلانية','تصوير فوتوغرافي وفيديو','موشن جرافيك ومونتاج'],shape:'play'},
- {g:'في الشارع والمكان',t:'التجهيز والتوريد',d:'من الملف إلى الشارع: نطبع ونورّد ونركّب المطبوعات واللوحات والشاشات، بنفس دقة التصميم.',i:['مطبوعات تجارية وتغليف','لوحات خارجية وواجهات محلات','شاشات LED وأجهزة عرض','رول أب وستاندات','تركيب وصيانة'],shape:'print'},
- {g:'في الشارع والمكان',t:'تصميم أجنحة المعارض',d:'جناح يوقف الزائر ويشرح علامتك في ثوانٍ، من الرسم ثلاثي الأبعاد حتى يوم الافتتاح.',i:['تصميم ثلاثي الأبعاد','تنفيذ وتركيب في الموقع','شاشات ومطبوعات الجناح','إدارة الجناح أثناء الفعالية'],shape:'booth'}
-];
+const E=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const esc=o=>Array.isArray(o)?o.map(esc):o&&typeof o==='object'?Object.fromEntries(Object.entries(o).map(([k,v])=>[k,esc(v)])):typeof o==='string'?E(o):o;
+const SRC=v=>{v=String(v||'');return /^https:\/\/[^\s"'<>()]+$/.test(v)||/^[\w\-./]+$/.test(v)&&!v.includes('..')?v:''};
+const U=v=>{const t=document.createElement('textarea');t.innerHTML=v;return t.value};
+const SHAPES=['social','ads','code','ai','play','ui','print','screen','booth'];
+const C=esc(RAW);
+const S=C.services.map(x=>({...x,i:Array.isArray(x.i)?x.i:[],shape:SHAPES.includes(x.shape)?x.shape:'ui'}));
 
 
 /* ===== hero field: ripples that double ===== */
@@ -436,6 +431,12 @@ function drawM(t){
     mx.beginPath();mx.arc(px,py,p.free?1.4:2.3,0,6.283);mx.fill();
   }
 }
+/* method */
+const stL=document.getElementById('stepsList'),stW=document.getElementById('steps');
+stL.innerHTML=C.steps.map(x=>`<div class="step reveal"><h3>${x.t}</h3><p>${x.d}</p></div>`).join('');
+if(innerWidth>700)stW.style.gridTemplateColumns=`repeat(${Math.max(C.steps.length,1)},minmax(0,1fr))`;
+document.getElementById('valuesList').innerHTML=C.values.map(x=>`<div class="reveal"><h4>${x.t}</h4><p>${x.d}</p></div>`).join('');
+document.getElementById('svcN').textContent=AR(S.length);
 /* list */
 const list=document.getElementById('list'),det=document.getElementById('detail');
 let lastG='';
@@ -473,15 +474,16 @@ addEventListener('scroll',()=>{const b=steps.getBoundingClientRect(),p=Math.min(
 /* brief builder */
 const chips=document.getElementById('chips'),out=document.getElementById('out'),sel=new Set();
 let saved={};try{saved=JSON.parse(localStorage.getItem('am-brief')||'{}')}catch(e){}
-const MAP9=[0,1,2,3,4,2,5,5,6];(saved.s||[]).forEach(i=>{const n=saved.v===2?i:MAP9[i];if(n!=null&&n<S.length)sel.add(n)});
+const MAP9=[0,1,2,3,4,2,5,5,6],OLD=['social','ads','web','ai','content','supply','booth'];
+(saved.s||[]).map(x=>saved.v===3?x:OLD[saved.v===2?x:MAP9[x]]).forEach(id=>{const n=S.findIndex(q=>q.id===id);if(n>=0)sel.add(n)});
 chips.innerHTML=S.map((s,i)=>`<button type="button" class="chip" data-i="${i}" aria-pressed="${sel.has(i)}">${s.t}</button>`).join('');
-const F=['fName','fOrg','fTime','fCity','fGoal'].map(id=>document.getElementById(id));
+const F=['fName','fOrg','fContact','fTime','fCity','fGoal'].map(id=>document.getElementById(id));
 F.forEach(f=>{if(saved[f.id])f.value=saved[f.id]});
 function render(){
   const v=Object.fromEntries(F.map(f=>[f.id,f.value.trim()]));
-  const sv=[...sel].sort((a,b)=>a-b).map(i=>'• '+S[i].t);
-  out.textContent=`طلب مشروع — ألفا مارك إيجنسي\n\nمن: ${v.fName||'—'}${v.fOrg?' · '+v.fOrg:''}${v.fCity?' · '+v.fCity:''}\nالإطلاق: ${v.fTime}\n\nالخدمات:\n${sv.length?sv.join('\n'):'لم تُحدد بعد، اختر من القائمة.'}\n\nالهدف:\n${v.fGoal||'اكتب هدفك في سطرين.'}`;
-  try{localStorage.setItem('am-brief',JSON.stringify({...v,s:[...sel],v:2}))}catch(e){}
+  const sv=[...sel].sort((a,b)=>a-b).map(i=>'• '+U(S[i].t));
+  out.textContent=`طلب مشروع — ألفا مارك إيجنسي\n\nمن: ${v.fName||'—'}${v.fOrg?' · '+v.fOrg:''}${v.fCity?' · '+v.fCity:''}${v.fContact?'\nللتواصل: '+v.fContact:''}\nالإطلاق: ${v.fTime}\n\nالخدمات:\n${sv.length?sv.join('\n'):'لم تُحدد بعد، اختر من القائمة.'}\n\nالهدف:\n${v.fGoal||'اكتب هدفك في سطرين.'}`;
+  try{localStorage.setItem('am-brief',JSON.stringify({...v,s:[...sel].map(i=>U(S[i].id)),v:3}))}catch(e){}
 }
 chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const i=+b.dataset.i;sel.has(i)?sel.delete(i):sel.add(i);b.setAttribute('aria-pressed',sel.has(i));render()});
 F.forEach(f=>f.addEventListener('input',render));
@@ -489,16 +491,20 @@ document.getElementById('form').addEventListener('submit',e=>e.preventDefault())
 document.getElementById('copy').addEventListener('click',async()=>{const n=document.getElementById('copyNote');
   try{await navigator.clipboard.writeText(out.textContent);n.textContent='نُسخ الملخص. ألصقه في رسالتك إلينا.'}catch(e){n.textContent='تعذر النسخ تلقائياً. حدد النص وانسخه يدوياً.'}});
 render();
+const CFG=window.AM_CONFIG||{},sendB=document.getElementById('send'),hp=document.getElementById('fSite');
+if(CFG.url&&CFG.anonKey){sendB.hidden=false;document.getElementById('copy').classList.remove('solid')}
+sendB.addEventListener('click',async()=>{const n=document.getElementById('copyNote'),v=Object.fromEntries(F.map(f=>[f.id,f.value.trim()]));
+  if(hp.value)return;
+  if(!v.fName||!v.fContact){n.textContent='اكتب اسمك ووسيلة التواصل قبل الإرسال.';return}
+  if(!sel.size&&!v.fGoal){n.textContent='اختر خدمة واحدة على الأقل أو اكتب هدفك.';return}
+  sendB.disabled=true;n.textContent='جارٍ الإرسال…';
+  try{const r=await fetch(CFG.url.replace(/\/$/,'')+'/rest/v1/requests',{method:'POST',headers:{apikey:CFG.anonKey,Authorization:'Bearer '+CFG.anonKey,'Content-Type':'application/json',Prefer:'return=minimal'},
+      body:JSON.stringify({name:v.fName.slice(0,120),org:v.fOrg.slice(0,160),contact:v.fContact.slice(0,160),city:v.fCity.slice(0,80),timeline:v.fTime.slice(0,40),goal:v.fGoal.slice(0,2000),services:[...sel].map(i=>U(S[i].t))})});
+    if(!r.ok)throw 0;n.textContent='وصل طلبك، وسيتواصل معك فريقنا قريباً.';sendB.textContent='تم الإرسال'}
+  catch(e){n.textContent='تعذّر الإرسال الآن. انسخ الملخص وأرسله لنا، أو حاول بعد قليل.';sendB.disabled=false}});
 
 /* goal route */
-const GO=[
- {t:'أطلق علامة جديدة',r:[[4,'نرسم الهوية ونصنع محتوى الإطلاق'],[2,'نبني الموقع'],[0,'نفتح الحسابات وندير الحضور'],[5,'نطبع المواد الأولى']]},
- {t:'أضاعف مبيعاتي أونلاين',r:[[2,'نجهّز متجراً سريعاً وآمناً'],[4,'نصنع محتوى يبيع'],[1,'نطلق الحملات ونقيسها'],[3,'نؤتمت المتابعة']]},
- {t:'أفتتح فرعاً أو محلاً',r:[[5,'نركّب اللوحة والواجهة والشاشات'],[0,'نعلن الافتتاح'],[1,'نستهدف الحي والمدينة']]},
- {t:'أشارك في معرض',r:[[6,'نصمم الجناح وننفذه'],[5,'نورّد الشاشات والمطبوعات'],[4,'نغطي الحدث بالمحتوى']]},
- {t:'أختصر وقت فريقي',r:[[3,'نحدد المهام المتكررة ونؤتمتها'],[2,'نربط الأنظمة ببعضها بأمان']]},
- {t:'أبني حضوراً في السوشيال',r:[[4,'نصنع المحتوى ونوحّد الشكل'],[0,'ننشر ونتفاعل ونحمي الحسابات'],[1,'نضاعف الوصول بالإعلان']]}
-];
+const GO=C.goals.map(g=>({t:g.t,r:(g.steps||[]).map(([id,v])=>[S.findIndex(x=>x.id===id),v]).filter(x=>x[0]>=0)})).filter(g=>g.r.length);
 const goals=document.getElementById('goals'),path=document.getElementById('path');let gi=-1;
 goals.innerHTML=GO.map((g,i)=>`<button type="button" class="goal" data-g="${i}" aria-pressed="false">${g.t}</button>`).join('');
 function pickGoal(i){gi=i;const g=GO[i];route=g.r.map(x=>x[0]);
@@ -513,9 +519,9 @@ path.addEventListener('click',e=>{const b=e.target.closest('.node');if(!b)return
 pickGoal(0);
 
 /* clients: logos assemble from dots */
-const CL=[['makkah-chamber','غرفة مكة المكرمة'],['rcmc','الهيئة الملكية لمدينة مكة المكرمة والمشاعر المقدسة'],['umm-alqura','جريدة أم القرى'],['makkah-economic-forum','منتدى مكة الاقتصادي'],['makkah-cultural-forum','ملتقى مكة الثقافي'],['dar-althikr','مدارس دار الذكر الأهلية'],['alhussaini-charity','مؤسسة حمد الحصيني وعائلته الخيرية'],['wadi-jeddah','وادي جدة'],['jeddah-food-festival','مهرجان جدة للمأكولات'],['albaik','البيك'],['halal-devco','شركة تطوير منتجات الحلال'],['picker','بيكر']];
+const CL=RAW.clients.map(c=>[SRC(c.img),E(c.name)]).filter(c=>c[0]);
 const logos=document.getElementById('logos');
-logos.innerHTML=CL.map(([k,n])=>`<div class="lg"><canvas aria-hidden="true"></canvas><img src="clients/${k}.png" alt="${n}" loading="lazy"><span>${n}</span></div>`).join('');
+logos.innerHTML=CL.map(([k,n])=>`<div class="lg"><canvas aria-hidden="true"></canvas><img src="${E(k)}" alt="${n}" loading="lazy"${/^https:/.test(k)?' crossorigin="anonymous"':''}><span>${n}</span></div>`).join('');
 function assemble(tile){
   const img=tile.querySelector('img'),cv=tile.querySelector('canvas'),cx=cv.getContext('2d');
   const go=()=>{
@@ -539,26 +545,20 @@ const lgIO=new IntersectionObserver(es=>es.forEach((e,i)=>{if(e.isIntersecting){
 logos.querySelectorAll('.lg').forEach(t=>lgIO.observe(t));
 
 /* works (placeholders) */
-const WK=[
- {f:'corniche-billboard',k:'لوحة إعلانية خارجية',t:'لوحة الكورنيش',d:'إضاءة خلفية متساوية تُبقي الألوان واضحة ليلاً ونهاراً، وإطار معدني متين يتحمّل حرارة الساحل ورطوبته.'},
- {f:'alula-totem',k:'لوحة مدخل (توتم)',t:'مدخل في العُلا',d:'هيكل معدني بتشطيب أسود مطفي، وشعار بارز يُقرأ من بعيد وينسجم مع طبيعة المكان.'},
- {f:'brand-book-box',k:'صندوق دليل الهوية',t:'دليل العلامة',d:'صندوق صلب بغلاف منقوش يضم دليل العلامة وإرشاداتها في مجلدين، بطباعة دقيقة تحافظ على درجة الأحمر كما هي.'},
- {f:'annual-binders',k:'مجلدات أرشيف',t:'المجلدات السنوية',d:'تجليد متين بألوان الهوية، ولكل سنة لونها، فيصل فريقك إلى الملف المطلوب من أول نظرة.'},
- {f:'embroidered-cap',k:'قبعة مطرزة',t:'قبعة الفريق',d:'تطريز بارز بخيط كثيف يحافظ على حدّة الشعار وتفاصيله بعد الاستخدام والغسيل.'},
- {f:'tote-bag',k:'حقيبة قماشية',t:'حقيبة يومية',d:'قماش سميك وطباعة ثابتة بلونين، تحمل الشعار في الاستخدام اليومي دون أن يبهت.'}
-];
+const WK=RAW.works.map(w=>({k:E(w.k),t:E(w.t),d:E(w.d),src:E(SRC(w.img))}));
 const wgrid=document.getElementById('wgrid');
-wgrid.innerHTML=WK.map((w,i)=>`<button type="button" class="wc" data-i="${i}"><span class="wim"><img src="works/${w.f}.jpg" alt="${w.k}: ${w.t}" loading="lazy"></span><div><small>${w.k}</small><h3>${w.t}</h3><p>${w.d}</p></div></button>`).join('');
+wgrid.innerHTML=WK.map((w,i)=>`<button type="button" class="wc" data-i="${i}"><span class="wim"><img src="${w.src}" alt="${w.k}: ${w.t}" loading="lazy"></span><div><small>${w.k}</small><h3>${w.t}</h3><p>${w.d}</p></div></button>`).join('');
 const dlg=document.getElementById('wdlg'),wb=document.getElementById('wdBody');let lastWc=null;
 const closeW=()=>{dlg.hidden=true;lastWc&&lastWc.focus()};
 wgrid.addEventListener('click',e=>{const c=e.target.closest('.wc');if(!c)return;lastWc=c;const w=WK[+c.dataset.i];
-  wb.innerHTML=`<small>${w.k}</small><h3 id="wdT">${w.t}</h3><img src="works/${w.f}.jpg" alt="${w.k}: ${w.t}"><p>${w.d}</p>`;
+  wb.innerHTML=`<small>${w.k}</small><h3 id="wdT">${w.t}</h3><img src="${w.src}" alt="${w.k}: ${w.t}"><p>${w.d}</p>`;
   dlg.hidden=false;document.getElementById('wx').focus()});
 document.getElementById('wx').addEventListener('click',closeW);
 dlg.addEventListener('click',e=>{if(e.target===dlg)closeW()});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!dlg.hidden)closeW()});
-document.getElementById('toBrief').addEventListener('click',()=>{route.forEach(i=>sel.add(i));chips.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',sel.has(+c.dataset.i)));const g=document.getElementById('fGoal');if(!g.value.trim())g.value=GO[gi].t+'.';render();document.getElementById('brief').scrollIntoView({behavior:RM?'auto':'smooth'})});
+document.getElementById('toBrief').addEventListener('click',()=>{route.forEach(i=>sel.add(i));chips.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',sel.has(+c.dataset.i)));const g=document.getElementById('fGoal');if(!g.value.trim())g.value=U(GO[gi].t)+'.';render();document.getElementById('brief').scrollIntoView({behavior:RM?'auto':'smooth'})});
 }
+AMload(AMboot);
 </script>
 </body>
 </html>
