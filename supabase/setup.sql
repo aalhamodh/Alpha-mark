@@ -97,5 +97,14 @@ drop policy if exists "team deletes media" on storage.objects;
 create policy "team deletes media" on storage.objects
   for delete to authenticated using (bucket_id = 'media' and public.is_admin());
 
--- 5) After creating each team member in Authentication > Users, add them here:
+-- 5) Table privileges (new Supabase projects do not grant these by default) ----
+grant select on public.site_content to anon, authenticated;
+grant insert, update, delete on public.site_content to authenticated;
+grant insert (name, org, contact, city, timeline, goal, services) on public.requests to anon, authenticated;
+grant select, update, delete on public.requests to authenticated;
+grant select on public.admins to authenticated;
+-- the rate-limit function runs only as a trigger, never as an API call
+revoke all on function public.requests_rate_limit() from public, anon, authenticated;
+
+-- 6) After creating each team member in Authentication > Users, add them here:
 -- insert into public.admins (user_id) select id from auth.users where email = 'name@example.com';
