@@ -2,6 +2,7 @@
    the site falls back to these values when the database is not connected. */
 window.AM_DEFAULT={
  "texts": {
+  "hero.kicker": "من مكة، منذ ٢٠١١",
   "hero.t1": "مضاعفة",
   "hero.t2": "الأثر",
   "hero.lead": "ألفا مارك إيجنسي: نبني العلامات، ونصنع المحتوى، ونقيس النتائج.",
