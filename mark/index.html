@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="referrer" content="no-referrer">
-<title>ألفا مارك إيجنسي</title>
+<title>ألفا مارك </title>
 <style>
 /* VOICE: هادئ ومقتضب؛ لا كلمة «تسجيل دخول» في الصفحة.
    IDEA: باب داخلي للفريق، ثم طاولة عمل يدار منها الموقع كله.
@@ -100,9 +100,9 @@ main{max-width:1100px;margin:0 auto;padding:28px 16px 80px}
 
 <section class="gate" id="gate">
   <div class="card">
-    <img src="../logo.png" alt="ألفا مارك إيجنسي">
+    <img src="../logo.png" alt="ألفا مارك ">
     <h1>أهلاً بعودتك.</h1>
-    <p class="sub">مساحة فريق ألفا مارك إيجنسي.</p>
+    <p class="sub">مساحة فريق ألفا مارك .</p>
     <form id="frm" novalidate autocomplete="on">
       <div class="fld"><label for="em">البريد الإلكتروني</label><input id="em" type="email" autocomplete="username" inputmode="email" required></div>
       <div class="fld"><label for="pw">كلمة المرور</label><input id="pw" type="password" autocomplete="current-password" required><button class="eye" type="button" id="eye" aria-pressed="false">إظهار</button></div>
@@ -115,7 +115,7 @@ main{max-width:1100px;margin:0 auto;padding:28px 16px 80px}
 
 <div class="app" id="app" hidden>
   <div class="top">
-    <div class="bar"><img src="../logo.png" alt="ألفا مارك إيجنسي">
+    <div class="bar"><img src="../logo.png" alt="ألفا مارك ">
       <div class="who"><span id="who"></span><a class="btn sm" href="../" target="_blank" rel="noopener">عرض الموقع</a><button class="btn sm" type="button" id="out">خروج</button></div></div>
     <nav class="tabs" id="tabs" role="tablist" aria-label="أقسام اللوحة"></nav>
   </div>
@@ -216,24 +216,24 @@ function reqCard(r){const st=h('select',{'aria-label':'الحالة'},...Object.
         h('button',{class:'btn sm',type:'button',onclick:()=>navigator.clipboard.writeText(r.contact||'').then(()=>toast('نُسخت وسيلة التواصل.'),()=>toast('تعذّر النسخ.'))},'نسخ التواصل'),del)))}
 
 /* ---------- texts ---------- */
-const TL=[['الواجهة',[['hero.kicker','السطر الصغير فوق العنوان'],['hero.t1','العنوان: السطر الأول'],['hero.t2','العنوان: السطر الثاني'],['hero.lead','الجملة التعريفية',1],['hero.cta1','الزر الأول'],['hero.cta2','الزر الثاني'],['hero.band1','شريط الواجهة ١'],['hero.band2','شريط الواجهة ٢'],['hero.band3','شريط الواجهة ٣']]],
+const TL=[['الواجهة',[['hero.kicker','السطر الصغير فوق العنوان'],['hero.t1','العنوان: السطر الأول'],['hero.t2','العنوان: السطر الثاني'],['hero.lead','النص',1],['hero.cta1','الزر الأول'],['hero.cta2','الزر الثاني']]],
+ ['من نحن',[['about.title','العنوان'],['about.lead','النص',1],['story.title','عنوان القصة'],['story.lead','نص القصة',1],['story.vision','الرؤية',1],['story.mission','الرسالة',1],['story.quote','كلمة المؤسس',1],['story.quoteBy','اسم المؤسس'],['why.title','عنوان «لماذا ألفا مارك»']]],
  ['ابدأ من هدفك',[['route.title','العنوان'],['route.lead','الوصف',1],['route.cta','نص الزر'],['route.note','الملاحظة']]],
- ['الخدمات',[['svc.kicker','بعد رقم عدد الخدمات'],['svc.title','العنوان'],['svc.lead','الوصف',1],['svc.secureB','سطر الأمان: الجزء البارز'],['svc.secure','سطر الأمان: البقية',1]]],
- ['العملاء والأعمال',[['clients.title','عنوان العملاء'],['clients.lead','وصف العملاء',1],['works.title','عنوان الأعمال'],['works.lead','وصف الأعمال',1]]],
- ['المنهج',[['method.s1','الجملة: قبل الجزء الأحمر',1],['method.sEm','الجزء الأحمر'],['method.s2','الجملة: بعد الجزء الأحمر',1]]],
- ['ابدأ مشروعك',[['brief.title','العنوان'],['brief.lead','الوصف',1],['brief.note','ملاحظة أسفل الملخص',1]]],
- ['التذييل',[['footer.name','الاسم تحت الشعار'],['footer.l1','العبارة: السطر الأبيض'],['footer.l2','العبارة: السطر الأحمر'],['footer.copy','الحقوق'],['footer.origin','سطر النشأة (بدون النقطة الأخيرة)',1]]]];
+ ['الخدمات والقطاعات والمنهجية',[['svc.title','عنوان الخدمات'],['svc.lead','وصف الخدمات',1],['sectors.title','عنوان القطاعات'],['sectors.lead','وصف القطاعات',1],['method.title','عنوان المنهجية']]],
+ ['الأعمال والعملاء',[['works.title','عنوان الأعمال'],['works.lead','وصف الأعمال',1],['clients.title','عنوان العملاء'],['clients.lead','وصف العملاء',1]]],
+ ['الدعوة والتواصل',[['cta.title','عنوان الدعوة'],['cta.lead','نص الدعوة',1],['cta.btn','زر الدعوة'],['contact.title','عنوان التواصل'],['contact.lead','نص التواصل',1],['contact.phone','الجوال'],['contact.address','العنوان'],['contact.site','الموقع'],['contact.thanks','رسالة بعد الإرسال',1]]],
+ ['التذييل',[['footer.name','الاسم'],['footer.desc','الوصف'],['footer.tag','العبارة'],['footer.copy','الحقوق']]]];
 function viewTexts(v){v.append(header('نصوص الموقع','كل نص ظاهر في الصفحة الرئيسية. التنوين يُكتب على الألف: «أثراً».','texts'));
   for(const [g,fields] of TL)v.append(h('section',{class:'group box'},h('h3',{text:g}),h('div',{class:'grid2'},...fields.map(([k,l,long])=>{const id='x-'+k.replace('.','-');
     const inp=h(long?'textarea':'input',{id,value:CT.texts[k]??'',oninput:e=>{CT.texts[k]=e.target.value;mark('texts')}});
     return h('div',{class:long?'full':''},h('label',{for:id},l),inp)}))))}
 
 /* ---------- generic list editor ---------- */
-const SHAPES=[['social','فقاعة محادثة'],['ads','رسم بياني صاعد'],['code','رموز برمجة'],['ai','شبكة ذكاء اصطناعي'],['play','زر تشغيل'],['ui','نافذة موقع'],['print','أوراق مطبوعة'],['screen','شاشة'],['booth','جناح معرض']];
+const SHAPES=[['brand','دوائر العلامة'],['social','فقاعة محادثة'],['ads','رسم بياني صاعد'],['code','رموز برمجة'],['ai','شبكة ذكاء اصطناعي'],['play','زر تشغيل'],['ui','نافذة موقع'],['print','أوراق مطبوعة'],['screen','شاشة'],['booth','جناح معرض']];
 const LISTS={
  services:{key:'services',title:'الخدمات',sub:'رتّب بالسحب. «المجموعة» تظهر عنواناً فوق الخدمات في القائمة.',label:x=>x.t,
    fields:[['t','اسم الخدمة'],['g','المجموعة'],['d','الوصف','textarea'],['i','البنود (بند في كل سطر)','lines'],['shape','شكل النقاط','select',SHAPES],['id','المعرّف (حروف إنجليزية، لا تغيّره بعد الربط)']],
-   blank:()=>({id:'svc'+Date.now().toString(36),g:'على الشاشة',t:'خدمة جديدة',d:'',i:[],shape:'ui'})},
+   blank:()=>({id:'svc'+Date.now().toString(36),g:'العلامة والتصميم',t:'خدمة جديدة',d:'',i:[],shape:'ui'})},
  goals:{key:'goals',title:'مسارات الأهداف',sub:'كل هدف يرسم مساراً من خدماتك بالترتيب.',label:x=>x.t,
    fields:[['t','الهدف كما يختاره الزائر'],['steps','الخطوات','steps']],blank:()=>({t:'هدف جديد',steps:[]})},
  works:{key:'works',title:'الأعمال',sub:'الصورة مربعة في البطاقة، وتظهر كاملة عند فتحها.',label:x=>x.t,
