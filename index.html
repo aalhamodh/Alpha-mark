@@ -29,11 +29,11 @@
   --sans:"TS",system-ui,"Segoe UI",Tahoma,sans-serif;--disp:"TD","TS",serif;--text:"TT","TS",serif;
   --ease:cubic-bezier(.23,1,.32,1);--ease-io:cubic-bezier(.77,0,.175,1);
   --pad:max(5vw,20px);--max:1240px;--r:20px;--r-s:12px;
-  --h2:clamp(28px,3.2vw,42px);
+  --h2:clamp(25px,2.7vw,36px);
 }
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:76px;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--ink);color:var(--ivory);font:400 17px/1.75 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--ink);color:var(--ivory);font:400 16px/1.75 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
 a{color:inherit}
 img{max-width:100%}
 h1,h2,h3,h4{font-family:var(--disp);font-weight:700;line-height:1.15;margin:0;text-wrap:balance}
@@ -57,7 +57,7 @@ p{text-wrap:pretty}
 .eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--red);flex:none}
 .eyebrow b{font:700 18px/1 var(--disp);color:var(--red)}
 .h2{font-size:var(--h2)}
-.lead{font:400 clamp(17px,1.5vw,19px)/1.85 var(--text);color:var(--soft);max-width:54ch;margin:16px 0 0}
+.lead{font:400 clamp(16px,1.35vw,18px)/1.85 var(--text);color:var(--soft);max-width:54ch;margin:16px 0 0}
 .ivory .lead{color:var(--graph)}
 .shead{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:16px 48px;align-items:end;margin-bottom:clamp(36px,5vw,56px)}
 .shead .lead{margin:0}
@@ -113,11 +113,11 @@ nav.main .btn{min-height:42px;padding:0 20px;font-size:15px}
 .hcopy .row,.hcopy a{pointer-events:auto}
 .hkick{display:inline-flex;align-items:center;gap:12px;font:500 14px/1 var(--sans);color:var(--steel);letter-spacing:.02em;margin-bottom:26px;padding:8px 14px 8px 16px;border:1px solid var(--line-d);border-radius:999px;background:rgba(24,22,30,.6)}
 .hkick i{width:7px;height:7px;border-radius:50%;background:var(--red);box-shadow:0 0 0 0 rgba(214,54,73,.6);animation:pin 2.4s infinite}
-.hero h1{font-size:clamp(44px,6.4vw,92px);font-weight:900;line-height:1.02;letter-spacing:-.005em}
+.hero h1{font-size:clamp(40px,5.6vw,80px);font-weight:900;line-height:1.02;letter-spacing:-.005em}
 .hero h1 i{font-style:normal;color:var(--red)}
 .hero h1 .ln{display:block;overflow:hidden;padding-bottom:.06em}
 .hero h1 .ln>span{display:inline-block}
-.hero p.hlead{font:400 clamp(18px,1.8vw,22px)/1.75 var(--text);color:#dcd8df;max-width:36ch;margin:22px 0 32px}
+.hero p.hlead{font:400 clamp(16px,1.6vw,20px)/1.75 var(--text);color:#dcd8df;max-width:36ch;margin:44px 0 32px}
 .hlead .hl1{display:block;color:var(--ivory);font-weight:400}
 .hlead .hl2{display:block}
 .hero .row{display:flex;flex-wrap:wrap;gap:12px}
@@ -308,7 +308,7 @@ footer .big i{font-style:normal;color:var(--red)}
 /* pillars */
 .pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .pillar{background:var(--ink);color:var(--ivory);border-radius:var(--r);padding:clamp(24px,3vw,36px);min-height:230px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .25s var(--ease)}
-.pillar b{font:900 clamp(34px,3.6vw,50px)/1 var(--disp)}
+.pillar b{font:900 clamp(30px,3.1vw,44px)/1 var(--disp)}
 .pillar b::after{content:".";color:var(--red)}
 .pillar p{margin:0;color:var(--soft);font-size:16px}
 .pillar .dots{display:flex;gap:6px;margin-bottom:auto;padding-bottom:28px}
@@ -327,14 +327,14 @@ footer .big i{font-style:normal;color:var(--red)}
   .pillars .pillar:hover p,.pillars .pillar:focus-within p{opacity:1;transform:none;transition-delay:.2s}
   .pillars:hover .pillar:not(:hover) p{opacity:0;transition-delay:0s}
   .pillars:hover .pillar:not(:hover) b{font-size:26px}
-  .pillars:hover .pillar:hover b{font-size:clamp(44px,4.6vw,64px)}
+  .pillars:hover .pillar:hover b{font-size:clamp(38px,4vw,56px)}
   .pillar:hover{transform:none!important}
 }
 /* story */
 .story{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,5vw,72px);align-items:start}
 .story .lead{margin-top:18px}
 .quote{margin:36px 0 0;padding:0 22px 0 0;border-inline-start:3px solid var(--red)}
-.quote p{margin:0;font:400 clamp(17px,1.5vw,19px)/1.9 var(--text);color:#e6e2e8}
+.quote p{margin:0;font:400 clamp(16px,1.35vw,18px)/1.9 var(--text);color:#e6e2e8;text-align:justify;text-justify:inter-word}
 .quote cite{display:block;margin-top:12px;font:500 15px var(--sans);font-style:normal;color:var(--steel)}
 .vm{display:grid;gap:14px}
 .vm div{background:var(--ink);border:1px solid var(--line-d);border-radius:var(--r);padding:26px 26px 28px}
@@ -368,7 +368,7 @@ footer .big i{font-style:normal;color:var(--red)}
 .ctaw{display:flex;flex-wrap:wrap;gap:28px 48px;align-items:end;justify-content:space-between}
 .ctaw>div{max-width:720px}
 .ctaw .sub{margin:14px 0 0;font:700 clamp(20px,2vw,26px)/1.4 var(--disp);color:var(--red)}
-.ctaw .h2{font-size:clamp(30px,3.6vw,48px)}
+.ctaw .h2{font-size:clamp(27px,3vw,40px)}
 @media(max-width:640px){.ctaw .btn{width:100%}}
 /* contact */
 .err{color:var(--red-d);font-size:14px;margin:-12px 0 14px;min-height:0}
@@ -514,7 +514,6 @@ input,textarea{cursor:text!important}
   <div class="wrap">
     <p class="eyebrow">قيمنا</p>
     <h2 class="h2" id="whyT" data-c="why.title"></h2>
-    <div class="why" id="whyList"></div>
     <div class="values" id="valuesList"></div>
   </div>
 </section>
@@ -523,7 +522,6 @@ input,textarea{cursor:text!important}
   <div class="wrap">
     <div class="shead">
       <div><p class="eyebrow">خدماتنا</p><h2 class="h2" data-c="svc.title"></h2></div>
-      <p class="lead" data-c="svc.lead"></p>
     </div>
     <div class="stagegrid">
       <div class="list" role="tablist" aria-label="الخدمات" id="list"></div>
@@ -759,7 +757,7 @@ if(innerWidth>700)stW.style.gridTemplateColumns=`repeat(${Math.max(C.steps.lengt
 document.getElementById('valuesList').innerHTML=C.values.map(x=>`<div><h4>${x.t}</h4></div>`).join('');
 const N2=k=>AR(k+1).padStart(2,'٠');
 const PL=C.pillars||[];document.getElementById('pillars').innerHTML=PL.map((x,k)=>`<div class="pillar"><span class="dots" aria-hidden="true">${PL.map((_,j)=>`<i${j===k?' class="on"':''}></i>`).join('')}</span><b>${x.t}</b><p>${x.d}</p></div>`).join('');
-document.getElementById('whyList').innerHTML=(C.why||[]).map((x,k)=>`<div><small>${N2(k)}</small><h3>${x.t}</h3><p>${x.d}</p></div>`).join('');
+(document.getElementById('whyList')||{}).innerHTML=(C.why||[]).map((x,k)=>`<div><small>${N2(k)}</small><h3>${x.t}</h3><p>${x.d}</p></div>`).join('');
 const secL=document.getElementById('sectorsList'),secLead=document.querySelector('#sectors .lead'),SEC=C.sectors||[],secBase=secLead.innerHTML;secLead.setAttribute('aria-live','polite');
 secL.innerHTML=SEC.map((x,k)=>`<button type="button" class="sbtn" aria-pressed="false" data-k="${k}"><small>${N2(k)}</small><span>${x.t}</span><i class="sx" aria-hidden="true"></i></button>`).join('');
 let secT;const secSet=h=>{secLead.classList.add('swap');clearTimeout(secT);secT=setTimeout(()=>{secLead.innerHTML=h;secLead.classList.remove('swap')},RM?0:180)};
