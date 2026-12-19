@@ -363,6 +363,7 @@ footer .big i{font-style:normal;color:var(--red)}
 .cta{background:var(--ink)}
 .ctaw{display:flex;flex-wrap:wrap;gap:28px 48px;align-items:end;justify-content:space-between}
 .ctaw>div{max-width:720px}
+.ctaw .sub{margin:14px 0 0;font:700 clamp(20px,2vw,26px)/1.4 var(--disp);color:var(--red)}
 .ctaw .h2{font-size:clamp(30px,3.6vw,48px)}
 @media(max-width:640px){.ctaw .btn{width:100%}}
 /* contact */
@@ -562,18 +563,9 @@ input,textarea{cursor:text!important}
   </div>
 </section>
 
-<section class="band surface route" id="route" aria-labelledby="routeT">
-  <div class="wrap">
-    <div class="shead">
-      <div><p class="eyebrow">ابدأ من هنا</p><h2 class="h2" id="routeT" data-c="route.title"></h2></div>
-      <p class="lead" data-c="route.lead"></p>
-    </div>
-  </div>
-</section>
-
 <section class="band cta" id="cta" aria-labelledby="ctaT">
   <div class="wrap ctaw">
-    <div><h2 class="h2" id="ctaT" data-c="cta.title"></h2><p class="lead" data-c="cta.lead"></p></div>
+    <div><p class="eyebrow">ابدأ من هنا</p><h2 class="h2" id="ctaT" data-c="cta.title"></h2><p class="sub" data-c="route.title">ابدأ من هدفك، وليس من الخدمة.</p><p class="lead" data-c="cta.lead"></p></div>
     <a class="btn solid" href="#contact"><span data-c="cta.btn">اطلب عرض سعر</span> <span class="ar" aria-hidden="true">←</span></a>
   </div>
 </section>
