@@ -414,6 +414,21 @@ input,textarea{cursor:text!important}
 .sprog b{position:absolute;inset:0;background:linear-gradient(to bottom,#7d1c2a,var(--red));transform-origin:top;transform:scaleY(var(--sp,0))}
 .sprog i{position:absolute;left:-3.5px;top:calc(var(--sp,0) * 100% - 5px);width:10px;height:10px;border-radius:50%;background:var(--red);box-shadow:0 0 0 4px rgba(214,54,73,.18)}
 @media(max-width:560px){.sprog{width:2px}.sprog i{left:-3px;width:8px;height:8px}}
+/* contact: heading beside a compact form card */
+#contact .brief{grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:start}
+.chead{position:sticky;top:110px}
+.chead .lead{margin-top:16px}
+.cform{background:#fff;border:1px solid var(--line-l);border-radius:24px;padding:clamp(22px,3vw,36px);box-shadow:0 20px 50px rgba(24,22,30,.05)}
+.cform label{font-size:14px;margin-bottom:6px;color:var(--graph)}
+.cform input,.cform select,.cform textarea{font-size:15px;padding:11px 13px;border-radius:10px;margin-bottom:16px;background-color:var(--ivory);border-color:#e2ddd6}
+.cform .note:empty{display:none}
+.cform input:focus,.cform select:focus,.cform textarea:focus{background-color:#fff}
+.cform select{background-position:16px 20px,22px 20px}
+.cform textarea{min-height:110px}
+.cform .two{gap:12px}
+.cform .acts .btn{min-height:46px;font-size:15px}
+.cform .err{margin:-10px 0 12px}
+@media(max-width:900px){#contact .brief{grid-template-columns:minmax(0,1fr)}.chead{position:static}}
 /* whatsapp */
 .wa-fab{position:fixed;bottom:max(20px,env(safe-area-inset-bottom));inset-inline-end:20px;z-index:35;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:#E7E4E9;color:#6E6A74;box-shadow:0 8px 24px rgba(24,22,30,.18);text-decoration:none;transition:transform .2s var(--ease),background-color .2s var(--ease),color .2s var(--ease)}
 .wa-fab svg{width:28px;height:28px;fill:currentColor}
@@ -572,10 +587,12 @@ input,textarea{cursor:text!important}
 
 <section class="band ivory" id="contact">
   <div class="wrap brief">
-    <form id="form" novalidate>
+    <div class="chead">
       <p class="eyebrow">تواصل معنا</p>
       <h2 class="h2" data-c="contact.title"></h2>
       <p class="lead" data-c="contact.lead"></p>
+    </div>
+    <form id="form" class="cform" novalidate>
       <div class="two">
         <div><label for="fName">الاسم</label><input id="fName" autocomplete="name" aria-describedby="eName"><p class="err" id="eName"></p></div>
         <div><label for="fOrg">اسم الجهة</label><input id="fOrg" autocomplete="organization"></div>
@@ -590,15 +607,6 @@ input,textarea{cursor:text!important}
       <div class="acts"><button class="btn solid" type="submit" id="send">أرسل طلبك <span class="ar" aria-hidden="true">←</span></button><a class="btn" id="wa" href="https://wa.me/966597971286" target="_blank" rel="noopener">أرسل عبر واتساب</a></div>
       <p class="note" id="sendNote" aria-live="polite"></p>
     </form>
-    <aside class="sheet" aria-label="بيانات التواصل">
-      <img src="logo.png" alt="" width="126" height="40">
-      <div class="ribbon"></div>
-      <dl class="info">
-        <div><dt>الجوال</dt><dd><a href="tel:+966597971286" dir="ltr" data-c="contact.phone">+966 59 797 1286</a></dd></div>
-        <div><dt>العنوان</dt><dd data-c="contact.address">جدة – صناعية واحة عسفان</dd></div>
-        <div><dt>الموقع</dt><dd><a href="https://alphamarksa.com" dir="ltr" data-c="contact.site">alphamarksa.com</a></dd></div>
-      </dl>
-    </aside>
   </div>
 </section>
 </main>
