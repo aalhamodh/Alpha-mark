@@ -170,6 +170,7 @@ nav.main .btn{min-height:42px;padding:0 20px;font-size:15px}
 .node small{display:block;font:500 13px var(--sans);color:var(--red);margin-bottom:4px}
 .node b{display:block;font:500 17px/1.45 var(--sans);color:var(--ivory)}
 .node span{display:block;font-size:14px;color:var(--steel);margin-top:4px}
+.route .shead{margin-bottom:0}
 .route .act{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin-top:28px;color:var(--steel);font-size:14px}
 .svcbtn.rec span::after{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--red);margin-inline-start:10px;vertical-align:middle}
 @media(max-width:700px){.path{grid-template-columns:minmax(0,1fr);padding-top:0;padding-inline-start:36px;gap:22px}.path::before{top:0;bottom:0;width:2px;height:auto;inset-inline-start:8px;inset-inline-end:auto}.path .ln{top:0;bottom:0;width:4px;height:auto;inset-inline-start:7px;inset-inline-end:auto;transform:scaleY(0);transform-origin:top}.path.on .ln{transform:scaleY(1)}.node::before{top:4px;inset-inline-start:-36px}.route .act .btn{width:100%}}
@@ -406,6 +407,12 @@ input,textarea{cursor:text!important}
 #sectors .lead.swap{opacity:0;transform:translateY(4px)}
 #sectors .lead b{color:var(--ink);font-weight:400}
 @media(max-width:900px){.sectors{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px;margin-inline:calc(var(--pad)*-1);padding-inline:var(--pad);scroll-padding-inline:var(--pad)}.sectors::-webkit-scrollbar{display:none}.sbtn{flex:0 0 160px;scroll-snap-align:start;min-height:136px}}
+#services .shead .lead{text-align:justify;text-justify:inter-word}
+/* scroll progress line on the page edge */
+.sprog{position:fixed;top:0;bottom:0;left:0;width:3px;z-index:34;background:rgba(142,138,147,.18);pointer-events:none}
+.sprog b{position:absolute;inset:0;background:linear-gradient(to bottom,#7d1c2a,var(--red));transform-origin:top;transform:scaleY(var(--sp,0))}
+.sprog i{position:absolute;left:-3.5px;top:calc(var(--sp,0) * 100% - 5px);width:10px;height:10px;border-radius:50%;background:var(--red);box-shadow:0 0 0 4px rgba(214,54,73,.18)}
+@media(max-width:560px){.sprog{width:2px}.sprog i{left:-3px;width:8px;height:8px}}
 /* whatsapp */
 .wa-fab{position:fixed;bottom:max(20px,env(safe-area-inset-bottom));inset-inline-end:20px;z-index:35;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:#E7E4E9;color:#6E6A74;box-shadow:0 8px 24px rgba(24,22,30,.18);text-decoration:none;transition:transform .2s var(--ease),background-color .2s var(--ease),color .2s var(--ease)}
 .wa-fab svg{width:28px;height:28px;fill:currentColor}
@@ -502,9 +509,6 @@ input,textarea{cursor:text!important}
       <div><p class="eyebrow">ابدأ من هنا</p><h2 class="h2" id="routeT" data-c="route.title"></h2></div>
       <p class="lead" data-c="route.lead"></p>
     </div>
-    <div class="goals" id="goals" role="group" aria-label="الأهداف"></div>
-    <div class="pathbox"><div class="path" id="path"><i class="ln"></i></div></div>
-    <div class="act"><button class="btn solid" type="button" id="toBrief"><span data-c="route.cta"></span> <span class="ar" aria-hidden="true">←</span></button><span data-c="route.note"></span></div>
   </div>
 </section>
 
@@ -607,6 +611,7 @@ input,textarea{cursor:text!important}
 </section>
 </main>
 
+<div class="sprog" aria-hidden="true"><b></b><i></i></div>
 <a class="wa-fab" href="https://wa.me/966597971286" target="_blank" rel="noopener" aria-label="تواصل معنا عبر واتساب"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a>
 <footer>
   <canvas id="fdots" aria-hidden="true"></canvas>
@@ -816,6 +821,7 @@ document.getElementById('form').addEventListener('submit',async e=>{e.preventDef
 /* goal route */
 const GO=C.goals.map(g=>({t:g.t,r:(g.steps||[]).map(([id,v])=>[S.findIndex(x=>x.id===id),v]).filter(x=>x[0]>=0)})).filter(g=>g.r.length);
 const goals=document.getElementById('goals'),path=document.getElementById('path');let gi=-1;
+if(goals){
 goals.innerHTML=GO.map((g,i)=>`<button type="button" class="goal" data-g="${i}" aria-pressed="false">${g.t}</button>`).join('');
 function pickGoal(i){gi=i;const g=GO[i];route=g.r.map(x=>x[0]);
   goals.querySelectorAll('.goal').forEach((b,k)=>b.setAttribute('aria-pressed',k===i));
@@ -826,7 +832,7 @@ function pickGoal(i){gi=i;const g=GO[i];route=g.r.map(x=>x[0]);
   auto=true;select(route[0],false)}
 goals.addEventListener('click',e=>{const b=e.target.closest('.goal');if(b)pickGoal(+b.dataset.g)});
 path.addEventListener('click',e=>{const b=e.target.closest('.node');if(!b)return;select(+b.dataset.s,true);document.getElementById('services').scrollIntoView({behavior:RM?'auto':'smooth'})});
-pickGoal(0);
+pickGoal(0);}
 
 /* clients: logos assemble from dots */
 const CL=RAW.clients.map(c=>[SRC(c.img),E(c.name)]).filter(c=>c[0]);
@@ -868,7 +874,7 @@ wgrid.addEventListener('click',e=>{const c=e.target.closest('.wc');if(!c)return;
 document.getElementById('wx').addEventListener('click',closeW);
 dlg.addEventListener('click',e=>{if(e.target===dlg)closeW()});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!dlg.hidden)closeW()});
-document.getElementById('toBrief').addEventListener('click',()=>{fSvc.value=route.length>1?'x':String(route[0]);if(!F.g.value.trim())F.g.value=U(GO[gi].t)+'.\nالخدمات: '+route.map(i=>U(S[i].t)).join('، ');syncWa();document.getElementById('contact').scrollIntoView({behavior:RM?'auto':'smooth'})});
+document.getElementById('toBrief')&&document.getElementById('toBrief').addEventListener('click',()=>{fSvc.value=route.length>1?'x':String(route[0]);if(!F.g.value.trim())F.g.value=U(GO[gi].t)+'.\nالخدمات: '+route.map(i=>U(S[i].t)).join('، ');syncWa();document.getElementById('contact').scrollIntoView({behavior:RM?'auto':'smooth'})});
 }
 AMload(AMboot);
 </script>
@@ -888,6 +894,11 @@ function loop(t){if(!on)return;const dt=last?Math.min((t-last)/16.7,3):1;last=t;
 const fRO=new ResizeObserver(size);fRO.observe(f);
 if(!RM){const fIO=new IntersectionObserver(es=>es.forEach(e=>{on=e.isIntersecting;if(on){last=0;requestAnimationFrame(loop)}}));fIO.observe(f)}
 })();
+</script>
+<script>
+/* scroll progress */
+(function(){const r=document.documentElement;let q=0;const u=()=>{q=0;const m=r.scrollHeight-innerHeight;r.style.setProperty('--sp',m>0?Math.min(1,Math.max(0,scrollY/m)).toFixed(4):0)};
+addEventListener('scroll',()=>{if(!q){q=1;requestAnimationFrame(u)}},{passive:true});addEventListener('resize',u);u()})();
 </script>
 </body>
 </html>
