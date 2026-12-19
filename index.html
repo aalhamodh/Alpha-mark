@@ -312,6 +312,19 @@ footer .big i{font-style:normal;color:var(--red)}
 .pillar .dots i{width:9px;height:9px;border-radius:50%;background:var(--graph)}
 .pillar .dots i.on{background:var(--red)}
 @media(hover:hover){.pillar:hover{transform:translateY(-2px)}}
+/* pillars accordion: hovered card opens, the others fold into narrow strips */
+@media(hover:hover) and (pointer:fine) and (min-width:901px){
+  .pillars{display:flex;gap:14px;min-height:300px}
+  .pillar{flex:1 1 0;overflow:hidden;transition:flex-grow .7s var(--ease-io),background-color .4s var(--ease)}
+  .pillar b{transition:font-size .5s var(--ease)}
+  .pillar p{min-width:300px;transition:opacity .35s var(--ease) .15s}
+  .pillars:hover .pillar,.pillars:focus-within .pillar{flex-grow:1}
+  .pillars:hover .pillar:hover,.pillars:focus-within .pillar:focus-within{flex-grow:5}
+  .pillars:hover .pillar:not(:hover) p{opacity:0;transition-delay:0s}
+  .pillars:hover .pillar:not(:hover) b{font-size:26px}
+  .pillars:hover .pillar:hover b{font-size:clamp(44px,4.6vw,64px)}
+  .pillar:hover{transform:none!important}
+}
 /* story */
 .story{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,5vw,72px);align-items:start}
 .story .lead{margin-top:18px}
