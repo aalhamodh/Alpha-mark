@@ -57,6 +57,7 @@ p{text-wrap:pretty}
 /* section head */
 .eyebrow{display:flex;align-items:center;gap:10px;font:500 14px/1 var(--sans);color:var(--steel);margin:0 0 18px}
 .eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--red);flex:none}
+h2.eyebrow{font:500 14px/1 var(--sans)}
 .eyebrow b{font:700 18px/1 var(--disp);color:var(--red)}
 .h2{font-size:var(--h2)}
 .lead{font:400 clamp(16px,1.35vw,18px)/1.85 var(--text);color:var(--soft);max-width:54ch;margin:16px 0 0}
@@ -525,7 +526,7 @@ input,textarea{cursor:text!important}
 <section class="band svc" id="services">
   <div class="wrap">
     <div class="shead">
-      <div><p class="eyebrow">خدماتنا</p><h2 class="h2" data-c="svc.title"></h2></div>
+      <div><h2 class="eyebrow">خدماتنا</h2></div>
     </div>
     <div class="stagegrid">
       <div class="list" role="tablist" aria-label="الخدمات" id="list"></div>
@@ -620,7 +621,7 @@ input,textarea{cursor:text!important}
   <div class="wrap">
     <div class="fgrid">
       <div><img class="logo" src="logo.png" alt="ألفا مارك، مضاعفة الأثر" width="214" height="68">
-        <p class="fdesc"><b data-c="footer.name">ألفا مارك</b> · <span data-c="footer.desc">استوديو سعودي لهندسة العلامات والحضور</span></p></div>
+        <p class="fdesc"><b data-c="footer.name">ألفا مارك</b> · <span data-c="footer.desc">استوديو لهندسة العلامات والحضور</span></p></div>
       <div class="fend"><p class="big"><i data-c="footer.tag">مضاعفة الأثر</i><i>.</i></p>
         <p class="fcon"><a href="tel:+966597971286" dir="ltr">+966 59 797 1286</a> · <a href="https://alphamarksa.com" dir="ltr">alphamarksa.com</a> · <span>جدة – صناعية واحة عسفان</span></p></div>
     </div>
