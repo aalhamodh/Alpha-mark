@@ -141,7 +141,7 @@ function reqCard(r){const st=h('select',{'aria-label':'الحالة'},...Object.
 const TL=[['الواجهة',[['hero.kicker','السطر الصغير فوق العنوان'],['hero.t1','العنوان: السطر الأول'],['hero.t2','العنوان: السطر الثاني'],['hero.lead','النص',1],['hero.cta1','الزر الأول'],['hero.cta2','الزر الثاني']]],
  ['من نحن',[['about.title','العنوان'],['about.lead','النص',1],['story.title','عنوان القصة'],['story.lead','نص القصة',1],['story.vision','الرؤية',1],['story.mission','الرسالة',1],['story.quote','كلمة المؤسس',1],['story.quoteBy','اسم المؤسس'],['why.title','عنوان «لماذا ألفا مارك»']]],
  ['ابدأ من هدفك',[['route.title','العنوان'],['route.lead','الوصف',1],['route.cta','نص الزر'],['route.note','الملاحظة']]],
- ['الخدمات والقطاعات والمنهجية',[['svc.title','عنوان الخدمات'],['svc.lead','وصف الخدمات',1],['sectors.title','عنوان القطاعات'],['sectors.lead','وصف القطاعات',1],['method.title','عنوان المنهجية']]],
+ ['الخدمات والقطاعات والمنهجية',[['sectors.title','عنوان القطاعات'],['sectors.lead','وصف القطاعات',1],['method.title','عنوان المنهجية']]],
  ['الأعمال والعملاء',[['works.title','عنوان الأعمال'],['works.lead','وصف الأعمال',1],['clients.title','عنوان العملاء'],['clients.lead','وصف العملاء',1]]],
  ['الدعوة والتواصل',[['cta.title','عنوان الدعوة'],['cta.lead','نص الدعوة',1],['cta.btn','زر الدعوة'],['contact.title','عنوان التواصل'],['contact.lead','نص التواصل',1],['contact.phone','الجوال'],['contact.address','العنوان'],['contact.site','الموقع'],['contact.thanks','رسالة بعد الإرسال',1]]],
  ['التذييل',[['footer.name','الاسم'],['footer.desc','الوصف'],['footer.tag','العبارة'],['footer.copy','الحقوق']]]];
