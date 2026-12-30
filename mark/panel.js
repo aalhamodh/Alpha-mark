@@ -159,7 +159,7 @@ const LISTS={
  goals:{key:'goals',title:'مسارات الأهداف',sub:'كل هدف يرسم مساراً من خدماتك بالترتيب.',label:x=>x.t,
    fields:[['t','الهدف كما يختاره الزائر'],['steps','الخطوات','steps']],blank:()=>({t:'هدف جديد',steps:[]})},
  works:{key:'works',title:'الأعمال',sub:'الصورة مربعة في البطاقة، وتظهر كاملة عند فتحها.',label:x=>x.t,
-   fields:[['img','الصورة','image','works'],['k','نوع المنتج'],['t','الاسم'],['d','وصف الجودة','textarea']],blank:()=>({k:'',t:'عمل جديد',d:'',img:''})},
+   fields:[['img','الصورة','image','works'],['k','نوع المنتج'],['t','الاسم'],['d','وصف الجودة','textarea'],['u','صفحة المشروع (اختياري، مثل works/kanaf/)']],blank:()=>({k:'',t:'عمل جديد',d:'',img:''})},
  clients:{key:'clients',title:'العملاء',sub:'شعارات بخلفية شفافة (PNG) تظهر أوضح.',label:x=>x.name,
    fields:[['img','الشعار','image','clients'],['name','اسم الجهة']],blank:()=>({name:'جهة جديدة',img:''})}
 };

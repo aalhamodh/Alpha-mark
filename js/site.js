@@ -215,14 +215,14 @@ const lgIO=new IntersectionObserver(es=>es.forEach((e,i)=>{if(e.isIntersecting){
 logos.querySelectorAll('.lg').forEach(t=>lgIO.observe(t));
 
 /* works */
-const WK=RAW.works.map(w=>({k:E(w.k),t:E(w.t),d:E(w.d),src:E(SRC(w.img)),p:!!w.p}));
+const WK=RAW.works.map(w=>({k:E(w.k),t:E(w.t),d:E(w.d),src:E(SRC(w.img)),p:!!w.p,u:/^works\/[\w\-]+\/$/.test(w.u||'')?w.u:''}));
 const TAG='<span class="tag">تصور مقترح</span>';
 const wgrid=document.getElementById('wgrid');
 wgrid.innerHTML=WK.map((w,i)=>`<button type="button" class="wc" data-i="${i}" aria-haspopup="dialog"><img src="${w.src}" alt="${w.k}: ${w.t}" loading="lazy">${w.p?TAG:''}<span class="cap"><span><small>${w.k}</small><h3>${w.t}</h3></span><span class="plus" aria-hidden="true">+</span></span></button>`).join('');
 const dlg=document.getElementById('wdlg'),wb=document.getElementById('wdBody');let lastWc=null;
 const closeW=()=>{dlg.classList.remove('open');setTimeout(()=>{dlg.hidden=true},RM?0:200);document.documentElement.style.overflow='';lastWc&&lastWc.focus()};
 wgrid.addEventListener('click',e=>{const c=e.target.closest('.wc');if(!c)return;lastWc=c;const w=WK[+c.dataset.i];
-  wb.innerHTML=`<small>${w.k}</small>${w.p?TAG:''}<h3 id="wdT">${w.t}</h3><img src="${w.src}" alt="${w.k}: ${w.t}"><p>${w.d}</p>`;
+  wb.innerHTML=`<small>${w.k}</small>${w.p?TAG:''}<h3 id="wdT">${w.t}</h3><img src="${w.src}" alt="${w.k}: ${w.t}"><p>${w.d}</p>${w.u?`<a class="btn solid wgo" href="${w.u}">شاهد المشروع كاملاً</a>`:''}`;
   dlg.hidden=false;document.documentElement.style.overflow='hidden';requestAnimationFrame(()=>dlg.classList.add('open'));document.getElementById('wx').focus()});
 document.getElementById('wx').addEventListener('click',closeW);
 dlg.addEventListener('click',e=>{if(e.target===dlg)closeW()});
