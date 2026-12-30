@@ -238,7 +238,8 @@ nav.main .btn{min-height:42px;padding:0 20px;font-size:15px}
 .wbox p{margin:0;color:var(--graph)}
 .wbox .wgo{margin-top:22px;color:#fff}
 .wgrid .wc:first-child{grid-column:1/-1;aspect-ratio:21/9}
-@media(max-width:520px){.wgrid .wc:first-child{aspect-ratio:4/3}}
+.wgrid .wc:last-child:nth-child(even){grid-column:1/-1;aspect-ratio:21/9}
+@media(max-width:520px){.wgrid .wc:first-child,.wgrid .wc:last-child:nth-child(even){aspect-ratio:4/3}}
 .wbox h3{font-size:clamp(22px,2.6vw,30px);margin:4px 0 14px;padding-inline-end:52px}
 .wx{position:absolute;top:14px;inset-inline-end:14px;width:44px;height:44px;border-radius:50%;border:1px solid #cfcac4;background:#fff;color:var(--ink);font-size:22px;line-height:1;cursor:pointer;transition:transform .16s var(--ease)}
 .wx:active{transform:scale(.92)}
