@@ -28,8 +28,10 @@ function addRipple(x,y,gen){rip.push({x,y,r:0,gen,sp:false});total++;}
 hero.addEventListener('pointermove',e=>{const b=hero.getBoundingClientRect();mouse.x=e.clientX-b.left;mouse.y=e.clientY-b.top});
 hero.addEventListener('pointerleave',()=>{mouse.x=mouse.y=-1e4});
 hero.addEventListener('click',e=>{if(e.target.closest('a,button'))return;const b=hero.getBoundingClientRect();total=0;addRipple(e.clientX-b.left,e.clientY-b.top,0)});
+const T0=performance.now();
 function drawField(){
   fx.clearRect(0,0,FW,FH);
+  const T=(performance.now()-T0)/1000,ocx=FW*.5,ocy=FH*.42,maxD=Math.hypot(FW,FH)*.6;
   for(const r of rip){r.r+=RM?6:3.2;
     if(!r.sp&&r.r>130&&r.gen<3){r.sp=true;for(let k=0;k<2;k++){const a=Math.random()*6.28;addRipple(r.x+Math.cos(a)*r.r,r.y+Math.sin(a)*r.r,r.gen+1)}}}
   rip=rip.filter(r=>r.r<420);
@@ -38,10 +40,18 @@ function drawField(){
     const mx=d.x-mouse.x,my=d.y-mouse.y,md=Math.hypot(mx,my),inf=md<150?(1-md/150):0;
     const ox=md>0?mx/md*inf*14:0,oy=md>0?my/md*inf*14:0;
     const e=d.e;d.e*=.94;
-    const c=e>.05?RED:STEEL,al=.22+inf*.4+e*.78;
-    fx.fillStyle=`rgba(${c[0]},${c[1]},${c[2]},${al})`;
-    const s=1.3+inf*1.4+e*2.6;
-    fx.beginPath();fx.arc(d.x+ox,d.y+oy,s,0,6.283);fx.fill();
+    const dd0=Math.hypot(d.x-ocx,d.y-ocy)/maxD;
+    const ap=RM?1:Math.min(Math.max((T-.15-dd0*1.6)/.7,0),1),apE=1-Math.pow(1-ap,3);
+    if(apE<=0)continue;
+    const ph=RM?0:d.x*.011-d.y*.007-T*1.15,w=(Math.sin(ph)+1)/2,w2=Math.pow(w,12);
+    const fade=1-Math.min(d.y/FH,1)*.45;
+    const mixR=Math.min(e>.05?1:w2*.7,1);
+    const c=[STEEL[0]+(RED[0]-STEEL[0])*mixR,STEEL[1]+(RED[1]-STEEL[1])*mixR,STEEL[2]+(RED[2]-STEEL[2])*mixR];
+    const al=Math.min((.17+w*.12+w2*.26)*fade+inf*.4+e*.78,1)*apE;
+    fx.fillStyle=`rgba(${c[0]|0},${c[1]|0},${c[2]|0},${al})`;
+    const s=(1.2+w*.6+w2*.8+inf*1.4+e*2.6)*(.4+.6*apE);
+    const wy=RM?0:Math.sin(ph+1.2)*2.4;
+    fx.beginPath();fx.arc(d.x+ox,d.y+oy+wy+(1-apE)*10,s,0,6.283);fx.fill();
   }
 }
 /* ===== services morph stage ===== */
@@ -191,7 +201,7 @@ pickGoal(0);}
 const CL=RAW.clients.map(c=>[SRC(c.img),E(c.name)]).filter(c=>c[0]);
 const logos=document.getElementById('logos');
 
-logos.innerHTML=CL.map(([k,n])=>`<div class="lg"><canvas aria-hidden="true"></canvas><img src="${E(k)}" alt="${n}" loading="lazy"${/^https:/.test(k)?' crossorigin="anonymous"':''}><span>${n}</span></div>`).join('');
+logos.innerHTML=CL.map(([k,n])=>`<div class="lg"><canvas aria-hidden="true"></canvas><img src="${E(k)}" alt="${n}" loading="lazy"${/^https:/.test(k)?' crossorigin="anonymous"':''}><span>${n}</span></div>`).join('')+'<a class="lg-cta" href="#contact"><span><small>شراكة</small><b>كن شريكنا القادم</b></span><span class="go" aria-hidden="true">←</span></a>';
 function assemble(tile){
   const img=tile.querySelector('img'),cv=tile.querySelector('canvas'),cx=cv.getContext('2d');
   const go=()=>{
@@ -214,16 +224,45 @@ function assemble(tile){
 const lgIO=new IntersectionObserver(es=>es.forEach((e,i)=>{if(e.isIntersecting){lgIO.unobserve(e.target);setTimeout(()=>assemble(e.target),i*90)}}),{threshold:.35});
 logos.querySelectorAll('.lg').forEach(t=>lgIO.observe(t));
 
+/* snow over the logo */
+(()=>{const cv=document.getElementById('snow');if(!cv||RM)return;const brand=cv.parentElement,logo=brand.querySelector('img'),cx=cv.getContext('2d');
+  let W=0,H=0,dp=1,mask=null,mw=0,lx=0,ly=0,fl=[],st=[],px=-1e4,py=-1e4,gust=0,run=true;
+  const fit=()=>{dp=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dp;cv.height=H*dp;cx.setTransform(dp,0,0,dp,0,0);
+    const lb=logo.getBoundingClientRect(),cb=cv.getBoundingClientRect();lx=lb.left-cb.left;ly=lb.top-cb.top;mw=Math.round(lb.width);const mh=Math.round(lb.height);
+    if(!mw||!mh||!logo.naturalWidth){mask=null;return}const o=document.createElement('canvas');o.width=mw;o.height=mh;const oc=o.getContext('2d');oc.drawImage(logo,0,0,mw,mh);
+    try{const d=oc.getImageData(0,0,mw,mh).data;mask=new Uint8Array(mw*mh);for(let i=0;i<mw*mh;i++)mask[i]=d[i*4+3]>140?1:0;mask.h=mh}catch(e){mask=null}};
+  const solid=(x,y)=>{if(!mask)return false;const a=Math.round(x-lx),b=Math.round(y-ly);return a>=0&&b>=0&&a<mw&&b<mask.h&&mask[b*mw+a]===1};
+  const spawn=top=>({x:Math.random()*W,y:top?-4:Math.random()*H,r:.6+Math.random()*1.5,vy:.25+Math.random()*.45,ph:Math.random()*6.28,vx:0});
+  const ro=new ResizeObserver(fit);ro.observe(brand);logo.complete?fit():logo.addEventListener('load',fit,{once:true});
+  for(let i=0;i<46;i++)fl.push(spawn(false));
+  const hdr=document.getElementById('hdr');
+  hdr.addEventListener('pointermove',e=>{const b=cv.getBoundingClientRect();px=e.clientX-b.left;py=e.clientY-b.top});
+  hdr.addEventListener('pointerleave',()=>{px=py=-1e4});
+  brand.addEventListener('pointerenter',()=>{gust=1});
+  new IntersectionObserver(es=>{run=es[0].isIntersecting}).observe(brand);
+  let t0=0;const tick=t=>{requestAnimationFrame(tick);if(!run||!W)return;const dt=Math.min((t-(t0||t))/16.7,3);t0=t;cx.clearRect(0,0,W,H);gust*=.97;
+    for(const f of fl){f.ph+=.02*dt;const dx=f.x-px,dy=f.y-py,d=Math.hypot(dx,dy);
+      if(d<46&&d>0){f.vx+=dx/d*.35*(1-d/46)*dt;f.y+=dy/d*.6*(1-d/46)*dt}
+      f.vx*=.95;f.x+=(Math.sin(f.ph)*.25+f.vx+gust*.6)*dt;f.y+=f.vy*(1+gust*.8)*dt;
+      if(solid(f.x,f.y+f.r)&&Math.random()<.55){st.push({x:f.x,y:f.y,r:f.r,l:1});Object.assign(f,spawn(true));continue}
+      if(f.y>H+4||f.x<-6||f.x>W+6)Object.assign(f,spawn(true));
+      const a=Math.min(1,(H-f.y)/18)*.85;cx.fillStyle=`rgba(250,248,245,${Math.max(a,0)})`;cx.beginPath();cx.arc(f.x,f.y,f.r,0,6.283);cx.fill()}
+    if(st.length>140)st.splice(0,st.length-140);
+    for(let i=st.length-1;i>=0;i--){const s=st[i];s.l-=.0022*dt;const near=Math.hypot(s.x-px,s.y-py)<30;if(near)s.l-=.05*dt;if(s.l<=0){st.splice(i,1);continue}
+      cx.fillStyle=`rgba(255,255,255,${(s.l*.95).toFixed(3)})`;cx.beginPath();cx.arc(s.x,s.y,s.r*.9+.3,0,6.283);cx.fill()}};
+  requestAnimationFrame(tick)})();
+
 /* works */
 const WK=RAW.works.map(w=>({k:E(w.k),t:E(w.t),d:E(w.d),src:E(SRC(w.img)),p:!!w.p,u:/^works\/[\w\-]+\/$/.test(w.u||'')?w.u:''}));
 const TAG='<span class="tag">تصور مقترح</span>';
 const wgrid=document.getElementById('wgrid');
-wgrid.innerHTML=WK.map((w,i)=>`<button type="button" class="wc" data-i="${i}" aria-haspopup="dialog"><img src="${w.src}" alt="${w.k}: ${w.t}" loading="lazy">${w.p?TAG:''}<span class="cap"><span><small>${w.k}</small><h3>${w.t}</h3></span><span class="plus" aria-hidden="true">+</span></span></button>`).join('');
+wgrid.innerHTML=WK.map((w,i)=>`<div class="wc${i?'':' on'}" data-i="${i}" role="button" tabindex="0" aria-expanded="${!i}"><img src="${w.src}" alt="${w.k}: ${w.t}" loading="lazy">${w.p?TAG:''}<span class="num">${AR(String(i+1).padStart(2,'0'))}</span><span class="side"><span>${w.t}</span><i aria-hidden="true">+</i></span><span class="cap"><div><small>${w.k}</small><h3>${w.t}</h3><p>${w.d}</p>${w.u?`<a class="btn solid" href="${w.u}">شاهد المشروع كاملاً</a>`:''}</div></span></div>`).join('');
 const dlg=document.getElementById('wdlg'),wb=document.getElementById('wdBody');let lastWc=null;
 const closeW=()=>{dlg.classList.remove('open');setTimeout(()=>{dlg.hidden=true},RM?0:200);document.documentElement.style.overflow='';lastWc&&lastWc.focus()};
-wgrid.addEventListener('click',e=>{const c=e.target.closest('.wc');if(!c)return;lastWc=c;const w=WK[+c.dataset.i];
-  wb.innerHTML=`<small>${w.k}</small>${w.p?TAG:''}<h3 id="wdT">${w.t}</h3><img src="${w.src}" alt="${w.k}: ${w.t}"><p>${w.d}</p>${w.u?`<a class="btn solid wgo" href="${w.u}">شاهد المشروع كاملاً</a>`:''}`;
-  dlg.hidden=false;document.documentElement.style.overflow='hidden';requestAnimationFrame(()=>dlg.classList.add('open'));document.getElementById('wx').focus()});
+const openW=c=>{if(c.classList.contains('on'))return;wgrid.querySelectorAll('.wc').forEach(x=>{const on=x===c;x.classList.toggle('on',on);x.setAttribute('aria-expanded',on)});
+  if(innerWidth<=760)setTimeout(()=>c.scrollIntoView({block:'nearest',behavior:RM?'auto':'smooth'}),320)};
+wgrid.addEventListener('click',e=>{if(e.target.closest('a'))return;const c=e.target.closest('.wc');c&&openW(c)});
+wgrid.addEventListener('keydown',e=>{const c=e.target.closest('.wc');if(c&&(e.key==='Enter'||e.key===' ')&&e.target===c){e.preventDefault();openW(c)}});
 document.getElementById('wx').addEventListener('click',closeW);
 dlg.addEventListener('click',e=>{if(e.target===dlg)closeW()});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!dlg.hidden)closeW()});

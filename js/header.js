@@ -7,7 +7,7 @@ mb.addEventListener('click',()=>setM(mb.getAttribute('aria-expanded')!=='true'))
 sn.addEventListener('click',e=>{if(e.target.closest('a'))setM(false)});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&sn.classList.contains('open')){setM(false);mb.focus()}});
 addEventListener('resize',()=>{if(innerWidth>900&&sn.classList.contains('open'))setM(false)});
-const links=[...document.querySelectorAll('nav.main a[href^="#"]:not(.btn)')];
+const links=[...document.querySelectorAll('.pill a[href^="#"]')];
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+e.target.id))}}),{rootMargin:'-45% 0px -50% 0px'});
 ['top','about','services','sectors','works','contact'].forEach(id=>{const s=document.getElementById(id);s&&io.observe(s)});
 requestAnimationFrame(()=>requestAnimationFrame(()=>document.documentElement.classList.add('ready')));
