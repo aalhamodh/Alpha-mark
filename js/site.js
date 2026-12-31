@@ -254,7 +254,7 @@ logos.querySelectorAll('.lg').forEach(t=>lgIO.observe(t));
 
 /* works */
 const WK=RAW.works.map(w=>({k:E(w.k),t:E(w.t),d:E(w.d),src:E(SRC(w.img)),p:!!w.p,u:/^works\/[\w\-]+\/$/.test(w.u||'')?w.u:''}));
-const TAG='<span class="tag">تصور مقترح</span>';
+const TAG='';
 const wgrid=document.getElementById('wgrid');
 wgrid.innerHTML=WK.map((w,i)=>`<div class="wc${i?'':' on'}" data-i="${i}" role="button" tabindex="0" aria-expanded="${!i}"><img src="${w.src}" alt="${w.k}: ${w.t}" loading="lazy">${w.p?TAG:''}<span class="num">${AR(String(i+1).padStart(2,'0'))}</span><span class="side"><span>${w.t}</span><i aria-hidden="true">+</i></span><span class="cap"><div><small>${w.k}</small><h3>${w.t}</h3><p>${w.d}</p>${w.u?`<a class="btn solid" href="${w.u}">شاهد المشروع كاملاً</a>`:''}</div></span></div>`).join('');
 const dlg=document.getElementById('wdlg'),wb=document.getElementById('wdBody');let lastWc=null;
